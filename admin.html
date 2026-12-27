@@ -90,7 +90,7 @@
         <h1>Keep the work<br>up to date.</h1>
         <p>Update your about copy, profile links, projects, focus areas, and achievements. Saved edits appear on the portfolio in this browser.</p>
       </div>
-      <aside class="notice"><strong>Local-only editor.</strong> Changes are stored in this browser for this website. They do not update the site for other visitors or other devices. The triple-click shortcut is hidden, not password-protected.</aside>
+      <aside class="notice"><strong>Local-only editor.</strong> Edits stay in this browser until you export the deployment file and redeploy. This dashboard is not password-protected; anyone who finds it can edit and export content.</aside>
       <p class="status" id="status" role="status" aria-live="polite"></p>
 
       <section class="panel" style="margin-bottom:1.5rem" aria-labelledby="about-heading">
@@ -179,12 +179,16 @@
       </div>
 
       <div class="bottom-actions">
-        <p>Want to undo your local changes? Restore the starter content for this browser. This resets the about text, links, projects, focus section, focus cards, and achievements.</p>
-        <button class="button danger" type="button" id="reset-content">Restore starter content</button>
+        <p>To publish your edits, export the deployment file, replace <code>portfolio-deployment-data.js</code> in your project, then redeploy. Restore starter content only resets local edits in this browser.</p>
+        <div class="actions">
+          <button class="button" type="button" id="export-content">Export for deployment</button>
+          <button class="button danger" type="button" id="reset-content">Restore starter content</button>
+        </div>
       </div>
     </main>
   </div>
 
+  <script src="portfolio-deployment-data.js"></script>
   <script src="portfolio-content.js"></script>
   <script>
     (() => {
@@ -558,6 +562,27 @@
       document.getElementById("cancel-achievement").addEventListener("click", clearAchievementForm);
       document.getElementById("cancel-focus").addEventListener("click", clearFocusForm);
       document.getElementById("cancel-profile").addEventListener("click", clearProfileForm);
+      document.getElementById("export-content").addEventListener("click", () => {
+        let downloadUrl;
+        try {
+          const deployedContent = window.PortfolioContent.read();
+          const source = "window.PORTFOLIO_DEPLOYED_CONTENT = " +
+            JSON.stringify(deployedContent, null, 2) + ";\n";
+          downloadUrl = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
+          const download = document.createElement("a");
+          download.href = downloadUrl;
+          download.download = "portfolio-deployment-data.js";
+          download.click();
+          window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+          downloadUrl = null;
+          setStatus("Exported. Replace portfolio-deployment-data.js in your project, then redeploy.", false);
+        } catch (error) {
+          console.error("Could not export portfolio content for deployment.", error);
+          setStatus("Could not export content. Check browser download permissions and try again.", true);
+        } finally {
+          if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+        }
+      });
       document.getElementById("reset-content").addEventListener("click", () => {
         if (!window.confirm("Restore the original about text, links, projects, focus cards, and achievements for this browser?")) return;
         try {

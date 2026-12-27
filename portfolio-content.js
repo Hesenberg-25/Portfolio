@@ -1,7 +1,7 @@
 (() => {
   const storageKey = "durvesh-portfolio-content-v1";
   const visuals = ["ledger", "assistant", "analytics", "robotics", "model", "cloud"];
-  const defaults = {
+  const defaults = window.PORTFOLIO_DEPLOYED_CONTENT || {
     about: {
       eyebrow: "ECE undergraduate · PICT Pune",
       headline: "Backend systems that scale with data.",
