@@ -1,6 +1,6 @@
 (() => {
   const storageKey = "durvesh-portfolio-content-v1";
-  const visuals = ["ledger", "assistant", "analytics", "robotics", "model", "cloud"];
+  const visualTypes = ["auto", "fintech", "ai", "data", "backend", "robotics", "default"];
   const defaults = window.PORTFOLIO_DEPLOYED_CONTENT || {
     about: {
       eyebrow: "ECE undergraduate · PICT Pune",
@@ -21,50 +21,68 @@
       {
         title: "TrueBalance",
         category: "FINTECH / API",
-        tags: "FINTECH · PYTHON · FASTAPI · SQL",
+        tags: ["FINTECH", "PYTHON", "FASTAPI", "SQL"],
         description: "Expense-tracking API and live app for clearer day-to-day money decisions.",
         link: "https://github.com/Hesenberg25/TrueBalance",
-        visual: "ledger"
+        visualType: "auto",
+        image: "",
+        slug: "truebalance",
+        year: ""
       },
       {
         title: "AI Cash-Flow Copilot",
         category: "HACKATHON / FINTECH",
-        tags: "TECHFIESTA FT-05 · FASTAPI · FIRESTORE",
+        tags: ["TECHFIESTA FT-05", "FASTAPI", "FIRESTORE"],
         description: "Personal financial health, forecasting, and natural-language queries, built for Techfiesta.",
         link: "",
-        visual: "assistant"
+        visualType: "auto",
+        image: "",
+        slug: "ai-cash-flow-copilot",
+        year: ""
       },
       {
         title: "Personal Spending Dashboard",
         category: "DATA / ANALYSIS",
-        tags: "PYTHON · SQL · PANDAS · NUMPY",
+        tags: ["PYTHON", "SQL", "PANDAS", "NUMPY"],
         description: "A financial modeling notebook exploring spending data with a Python and SQL toolkit.",
         link: "https://github.com/Hesenberg-25/FinTech_Projects_Phase2",
-        visual: "analytics"
+        visualType: "auto",
+        image: "",
+        slug: "personal-spending-dashboard",
+        year: ""
       },
       {
         title: "PICT Robotics Club",
         category: "ROBOTICS / DESIGN",
-        tags: "MECHANICAL CAD · ROBOTICS",
+        tags: ["MECHANICAL CAD", "ROBOTICS"],
         description: "Mechanical chassis design and intelligent control systems with the PICT Robotics Club.",
         link: "",
-        visual: "robotics"
+        visualType: "auto",
+        image: "",
+        slug: "pict-robotics-club",
+        year: ""
       },
       {
         title: "Market Direction ML Predictor",
         category: "MACHINE LEARNING",
-        tags: "PYTHON · NUMPY · SCIKIT-LEARN",
+        tags: ["PYTHON", "NUMPY", "SCIKIT-LEARN"],
         description: "A linear-regression pipeline exploring feature scaling and gradient descent.",
         link: "",
-        visual: "model"
+        visualType: "auto",
+        image: "",
+        slug: "market-direction-ml-predictor",
+        year: ""
       },
       {
         title: "Carbon Footprint Platform",
         category: "CLOUD / CLIMATE",
-        tags: "PROMPTWARS · PYTHON · CLOUD RUN",
+        tags: ["PROMPTWARS", "PYTHON", "CLOUD RUN"],
         description: "Cloud Run backend and prompt-engineering workflow, built for PromptWars.",
         link: "",
-        visual: "cloud"
+        visualType: "auto",
+        image: "",
+        slug: "carbon-footprint-platform",
+        year: ""
       }
     ],
     focusAreas: [
@@ -115,6 +133,17 @@
 
   const clone = (value) => JSON.parse(JSON.stringify(value));
   const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  const slugify = (value) => typeof value === "string"
+    ? value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project"
+    : "project";
+  const isImageUrl = (value) => {
+    if (!value) return true;
+    try {
+      return ["http:", "https:"].includes(new URL(value, window.location.href).protocol);
+    } catch (error) {
+      return false;
+    }
+  };
   const isValidContent = (content) =>
     isObject(content) &&
     isObject(content.about) &&
@@ -125,8 +154,10 @@
     content.profileLinks.every((item) => item && typeof item.label === "string" && typeof item.url === "string") &&
     Array.isArray(content.projects) &&
     content.projects.every((item) =>
-      item && ["title", "category", "tags", "description", "link"].every((key) => typeof item[key] === "string") &&
-      visuals.includes(item.visual)
+      item && ["title", "category", "description", "link", "image", "slug", "year"].every((key) => typeof item[key] === "string") &&
+      Array.isArray(item.tags) && item.tags.every((tag) => typeof tag === "string") &&
+      visualTypes.includes(item.visualType) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) &&
+      isImageUrl(item.image)
     ) &&
     Array.isArray(content.focusAreas) &&
     content.focusAreas.every((item) =>
@@ -144,6 +175,36 @@
       throw new Error("Saved portfolio data has an unexpected format.");
     }
     const about = isObject(saved.about) ? saved.about : {};
+    const legacyVisualTypes = {
+      ledger: "fintech",
+      assistant: "ai",
+      analytics: "data",
+      robotics: "robotics",
+      model: "ai",
+      cloud: "backend"
+    };
+    const projects = saved.projects.map((project, index) => {
+      if (!isObject(project)) throw new Error("Saved project data has an unexpected format.");
+      const { visual: legacyVisual, ...savedProject } = project;
+      const tags = Array.isArray(project.tags)
+        ? project.tags
+        : typeof project.tags === "string"
+          ? project.tags.split(/[,·\n]+/).map((tag) => tag.trim()).filter(Boolean)
+          : [];
+      return {
+        ...clone(defaults.projects[index % defaults.projects.length]),
+        ...savedProject,
+        tags,
+        visualType: visualTypes.includes(project.visualType)
+          ? project.visualType
+          : legacyVisualTypes[legacyVisual] || "auto",
+        image: typeof project.image === "string" ? project.image : "",
+        slug: typeof project.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug)
+          ? project.slug
+          : slugify(project.title),
+        year: typeof project.year === "string" ? project.year : ""
+      };
+    });
     const content = {
       ...clone(defaults),
       ...saved,
@@ -151,12 +212,7 @@
       focusIntro: { ...defaults.focusIntro, ...(isObject(saved.focusIntro) ? saved.focusIntro : {}) },
       profileLinks: Array.isArray(saved.profileLinks) ? saved.profileLinks : clone(defaults.profileLinks),
       focusAreas: Array.isArray(saved.focusAreas) ? saved.focusAreas : clone(defaults.focusAreas),
-      projects: saved.projects.map((project, index) => ({
-        ...project,
-        visual: project && visuals.includes(project.visual)
-          ? project.visual
-          : defaults.projects[index % defaults.projects.length].visual
-      }))
+      projects
     };
     if (!isValidContent(content)) throw new Error("Saved portfolio data has an unexpected format.");
     return content;
@@ -165,10 +221,10 @@
   window.PortfolioContent = {
     storageKey,
     defaults,
-    visuals,
+    visualTypes,
     read() {
       const saved = localStorage.getItem(storageKey);
-      if (saved === null) return clone(defaults);
+      if (saved === null) return migrate(defaults);
       return migrate(JSON.parse(saved));
     },
     write(content) {

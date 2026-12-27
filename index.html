@@ -115,70 +115,162 @@
     .work-intro { display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: 5.5rem clamp(1.25rem, 6vw, 6rem) 2rem; }
     .work-intro h2, .focus-heading h2, .contact-copy h2 { font-size: clamp(3rem, 7vw, 7rem); line-height: .9; margin: .7rem 0 0; }
     .work-intro p { max-width: 340px; line-height: 1.8; font-size: .72rem; color: var(--muted); }
-    .project { --project-bg: #4a1914; --project-fg: #f7f4ed; position: relative; isolation: isolate; min-height: min(780px, 94svh); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 6vw, 6rem); background: var(--project-bg); color: var(--project-fg); }
+    .project { --project-bg: #4a1914; --project-fg: #f7f4ed; position: relative; isolation: isolate; min-height: min(850px, 100svh); overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: clamp(1rem, 2.5vh, 1.6rem); padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.25rem, 6vw, 6rem); background: var(--project-bg); color: var(--project-fg); }
     .project:nth-of-type(2) { --project-bg: #141414; }
     .project:nth-of-type(3) { --project-bg: #b8c0c8; --project-fg: #111; }
     .project:nth-of-type(4) { --project-bg: #1e241e; }
     .project:nth-of-type(5) { --project-bg: #dfd3c3; --project-fg: #111; }
     .project:nth-of-type(6) { --project-bg: #dde2dd; --project-fg: #111; }
-    .project-top, .project-bottom { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+    .project-top, .project-bottom { position: relative; z-index: 2; width: 100%; display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
     .project-bottom { align-items: end; }
     .project-count { opacity: .8; }
     .project-marquee { position: absolute; z-index: -1; left: 0; top: 47%; width: max-content; white-space: nowrap; transform: translateY(-50%); font: 700 clamp(6rem, 16vw, 17rem)/.78 var(--display); letter-spacing: -.09em; opacity: .09; animation: marquee 34s linear infinite; }
     .project:nth-child(even) .project-marquee { animation-direction: reverse; }
     @keyframes marquee { to { translate: -35% 0; } }
-    .project-art { --art-bg: rgba(12,12,12,.92); --art-fg: #f4f1eb; --art-muted: rgba(244,241,235,.58); --art-stroke: rgba(244,241,235,.18); position: absolute; z-index: 1; width: min(36vw, 440px); min-width: 255px; height: min(36vw, 300px); min-height: 205px; left: 50%; top: 49%; transform: translate(-50%, -50%); border: 1px solid var(--art-stroke); border-radius: 12px; background: var(--art-bg); color: var(--art-fg); box-shadow: 0 30px 90px rgba(0,0,0,.2); overflow: hidden; }
-    .project:nth-of-type(3) .project-art, .project:nth-of-type(5) .project-art, .project:nth-of-type(6) .project-art { --art-bg: rgba(243,242,238,.96); --art-fg: #171717; --art-muted: rgba(17,17,17,.6); --art-stroke: rgba(17,17,17,.16); }
-    .preview-head { height: 2rem; border-bottom: 1px solid var(--art-stroke); display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 .8rem; color: var(--art-muted); font: 500 .48rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-    .preview-lights { display: flex; gap: .25rem; flex-shrink: 0; }
-    .preview-lights i { width: .32rem; height: .32rem; border-radius: 50%; background: var(--red); }
-    .preview-caption { color: var(--art-muted); font-size: .45rem; letter-spacing: .05em; text-transform: uppercase; }
-    .preview-ledger-grid { height: calc(100% - 2rem); display: grid; grid-template-columns: .8fr 1.2fr; gap: .7rem; padding: .8rem; }
-    .ledger-summary, .ledger-row { border: 1px solid var(--art-stroke); border-radius: 5px; }
-    .ledger-summary { padding: .7rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .ledger-summary strong { font: 700 1rem var(--display); letter-spacing: -.04em; }
-    .ledger-symbol { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; border-radius: 50%; color: var(--red); background: rgba(230,64,38,.12); }
-    .ledger-list { display: grid; grid-template-rows: repeat(3,1fr); gap: .4rem; }
-    .ledger-row { display: flex; align-items: center; gap: .5rem; padding: .45rem; font-size: .46rem; }
-    .ledger-row span:nth-child(2) { flex: 1; }
-    .ledger-row small { color: var(--art-muted); }
-    .ledger-row b { color: var(--art-muted); font-size: .42rem; }
-    .assistant-body { height: calc(100% - 2rem); padding: .8rem 1rem; display: flex; flex-direction: column; justify-content: center; gap: .6rem; }
-    .chat-line { display: flex; align-items: flex-start; gap: .45rem; max-width: 82%; }
-    .chat-line.from-user { align-self: flex-end; justify-content: flex-end; }
-    .chat-avatar { flex: 0 0 1.3rem; height: 1.3rem; display: grid; place-items: center; border-radius: 50%; background: var(--red); color: white; font-size: .5rem; }
-    .chat-bubble { padding: .55rem .65rem; border: 1px solid var(--art-stroke); border-radius: 7px; color: var(--art-fg); font-size: .48rem; line-height: 1.6; }
-    .from-user .chat-bubble { border-color: rgba(230,64,38,.45); background: rgba(230,64,38,.12); }
-    .analytics-body { height: calc(100% - 2rem); padding: .8rem; display: grid; grid-template-columns: .85fr 1.15fr; gap: .6rem; }
-    .analytics-kpis { display: grid; grid-template-rows: 1fr 1fr; gap: .5rem; }
-    .analytics-kpi { border: 1px solid var(--art-stroke); border-radius: 5px; padding: .55rem; }
-    .analytics-kpi strong { display: block; margin-top: .5rem; font: 700 .9rem var(--display); }
-    .analytics-chart { border: 1px solid var(--art-stroke); border-radius: 5px; display: flex; flex-direction: column; justify-content: space-between; padding: .55rem; }
-    .bar-chart { flex: 1; display: flex; align-items: end; gap: 5%; border-bottom: 1px solid var(--art-stroke); padding: .4rem .1rem 0; }
-    .bar-chart i { flex: 1; background: var(--red); border-radius: 2px 2px 0 0; opacity: .88; }
-    .bar-chart i:nth-child(1) { height: 33%; }.bar-chart i:nth-child(2) { height: 56%; }.bar-chart i:nth-child(3) { height: 43%; }.bar-chart i:nth-child(4) { height: 76%; }.bar-chart i:nth-child(5) { height: 61%; }.bar-chart i:nth-child(6) { height: 90%; }
-    .robotics-body { height: calc(100% - 2rem); padding: .35rem .7rem .65rem; background-image: linear-gradient(rgba(230,64,38,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(230,64,38,.035) 1px, transparent 1px); background-size: 15px 15px; }
-    .robotics-body svg, .model-body svg, .cloud-body svg { width: 100%; height: 100%; display: block; }
-    .diagram-stroke { fill: none; stroke: var(--art-muted); stroke-width: 1.4; }
-    .diagram-accent { fill: rgba(230,64,38,.12); stroke: var(--red); stroke-width: 1.5; }
-    .diagram-label { fill: var(--art-muted); font: 5px var(--mono); letter-spacing: .4px; }
-    .model-body { height: calc(100% - 2rem); padding: .4rem .7rem .6rem; }
-    .cloud-body { height: calc(100% - 2rem); padding: .55rem .75rem; }
-    .cloud-node { fill: var(--art-bg); stroke: var(--art-stroke); stroke-width: 1.3; }
-    .cloud-node-accent { fill: rgba(230,64,38,.12); stroke: var(--red); stroke-width: 1.3; }
-    .cloud-arrow { fill: none; stroke: var(--art-muted); stroke-width: 1.2; marker-end: url(#cloud-arrowhead); }
-    .art-bar { height: 2rem; border-bottom: 1px solid rgba(128,128,128,.25); display: flex; align-items: center; justify-content: space-between; padding: 0 .8rem; font-size: .5rem; opacity: .8; }
-    .art-dots { display: flex; gap: .25rem; }
-    .art-dots i { width: .34rem; height: .34rem; border-radius: 50%; background: #e64026; }
-    .art-body { height: calc(100% - 2rem); padding: 1rem; display: grid; grid-template-columns: 1fr 1.5fr; gap: .65rem; color: #f4f1eb; }
-    .project:nth-of-type(3) .art-body, .project:nth-of-type(5) .art-body, .project:nth-of-type(6) .art-body { color: #111; }
-    .art-panel { border: 1px solid rgba(150,150,150,.25); border-radius: 5px; padding: .7rem; font-size: .48rem; }
-    .art-kpi { font: 700 1.2rem var(--display); margin: .55rem 0; }
-    .art-line { height: 3px; border-radius: 3px; margin: .45rem 0; background: rgba(160,160,160,.35); }
-    .art-line.short { width: 55%; }
-    .art-chart { display: flex; align-items: end; gap: 4%; height: 60%; padding-top: .5rem; }
-    .art-chart i { flex: 1; border-radius: 3px 3px 0 0; background: var(--red); opacity: .85; }
-    .art-chart i:nth-child(1) { height: 35%; }.art-chart i:nth-child(2) { height: 55%; }.art-chart i:nth-child(3) { height: 42%; }.art-chart i:nth-child(4) { height: 82%; }.art-chart i:nth-child(5) { height: 68%; }.art-chart i:nth-child(6) { height: 100%; }
+    .project-window { --window-bg: #0e0e10; position: relative; z-index: 1; width: min(90vw, 820px); aspect-ratio: 16 / 10; align-self: center; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 1rem; background: var(--window-bg); color: #f4f1eb; box-shadow: 0 30px 80px rgba(0,0,0,.45); backdrop-filter: blur(12px); transition: transform .3s ease-out, border-color .3s ease-out, box-shadow .3s ease-out; }
+    .project-window:hover { transform: scale(1.018); border-color: rgba(255,255,255,.38); box-shadow: 0 34px 90px rgba(0,0,0,.5); }
+    .project-window-bar { height: 36px; flex: 0 0 36px; display: flex; align-items: center; gap: .75rem; padding: 0 .85rem; border-bottom: 1px solid rgba(255,255,255,.11); color: #c1c1c5; font: 400 .58rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .window-breadcrumb { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .window-chrome { display: flex; align-items: center; gap: .25rem; flex: 0 0 auto; }
+    .window-chrome i { width: .38rem; height: .38rem; border-radius: 50%; background: #65656a; }
+    .window-chrome i:last-child { background: var(--red); }
+    .window-badge { flex: 0 0 auto; padding: .2rem .38rem; border: 1px solid rgba(255,255,255,.15); border-radius: 3px; color: #d3d0c8; font-size: .48rem; }
+    .project-window-body { min-height: 0; flex: 1; overflow: hidden; }
+    .project-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .project-title { font: 700 clamp(1.8rem, 3.5vw, 3.3rem)/.98 var(--display); letter-spacing: -.06em; margin: 0 0 .65rem; }
+    .project-summary { max-width: 420px; margin: .5rem 0 0; font-size: .67rem; line-height: 1.7; opacity: .77; }
+    .project-link { white-space: nowrap; }
+
+    .visual { width: 100%; height: 100%; min-height: 0; overflow: hidden; font-family: var(--mono); }
+    .visual-kicker { color: #a7a7ac; font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; }
+    .visual svg { display: block; width: 100%; height: auto; }
+    .visual svg text { font-family: var(--mono); }
+    .preview-accent { filter: drop-shadow(0 0 3px rgba(230,64,38,.35)); transition: filter .3s ease-out; }
+    .project-window:hover .preview-accent { filter: drop-shadow(0 0 7px rgba(230,64,38,.72)); }
+    .fintech-visual { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: .85rem; padding: 1rem 1.2rem .85rem; background: #0e0e10; color: #f3f2ee; }
+    .fintech-kpis { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
+    .fintech-kpi, .fintech-stream, .fintech-chart { min-width: 0; border: 1px solid #26262b; border-radius: .55rem; background: #17171a; }
+    .fintech-kpi { display: grid; gap: .25rem; padding: .65rem .75rem; }
+    .fintech-kpi span, .fintech-kpi small { color: #a5a5aa; font-size: .52rem; }
+    .fintech-kpi strong { font: 500 clamp(.74rem,1.2vw,1.1rem) var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .delta-pill { justify-self: start; border-radius: 999px; padding: .15rem .4rem; background: rgba(34,197,94,.12); color: #4ade80 !important; }
+    .fintech-middle { display: grid; min-height: 0; grid-template-columns: 1.5fr 1fr; gap: .65rem; }
+    .fintech-stream { display: grid; align-content: center; padding: .35rem .8rem; }
+    .transaction-row { display: grid; grid-template-columns: .5rem minmax(0,1fr) auto; align-items: center; gap: .45rem; min-height: 2.45rem; border-bottom: 1px solid #26262b; }
+    .transaction-row:last-child { border-bottom: 0; }
+    .transaction-dot { width: .38rem; height: .38rem; border-radius: 50%; background: var(--red); }
+    .transaction-row:nth-child(2) .transaction-dot { background: #22c55e; }
+    .transaction-copy { min-width: 0; display: grid; gap: .15rem; }
+    .transaction-copy strong { overflow: hidden; color: #e7e5df; font-size: .62rem; font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+    .transaction-copy small { overflow: hidden; color: #a5a5aa; font-size: .48rem; text-overflow: ellipsis; white-space: nowrap; }
+    .transaction-amount { color: #e7e5df; font-size: .6rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .fintech-chart { display: grid; align-items: center; padding: .5rem; }
+    .fintech-chart svg { max-height: 100%; }
+    .chart-grid { stroke: #45454b; stroke-dasharray: 3 5; stroke-width: 1; }
+    .spark-area { fill: url(#spark-fill); }
+    .spark-line { fill: none; stroke: #e64026; stroke-width: 2.6; }
+    .spark-ring { fill: none; stroke: #e64026; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: pulse-ring 2.2s ease-out infinite; }
+    @keyframes pulse-ring { 0% { opacity: .8; transform: scale(.65); } 100% { opacity: 0; transform: scale(2.4); } }
+    .fintech-status { display: flex; justify-content: space-between; gap: 1rem; color: #a5a5aa; font-size: .48rem; letter-spacing: .06em; text-transform: uppercase; }
+    .fintech-status span:last-child { overflow: hidden; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+
+    .ai-visual { display: grid; grid-template-columns: 1.1fr .9fr; gap: .9rem; padding: 1rem 1.2rem; background-color: #0c0d10; background-image: radial-gradient(rgba(255,255,255,.09) .7px, transparent .7px); background-size: 16px 16px; }
+    .ai-pipeline, .ai-side { min-width: 0; display: grid; gap: .55rem; align-content: start; }
+    .ai-diagram { width: 100%; height: 100%; max-height: 280px; }
+    .ai-node { fill: #16181d; stroke: #353840; stroke-width: 1; }
+    .ai-node-highlight { fill: #1c1515; stroke: #e64026; stroke-width: 1.4; }
+    .ai-node-label { fill: #f3f2ee; font-size: 8px; letter-spacing: .6px; }
+    .ai-node-meta { fill: #aaa9af; font-size: 6px; }
+    .ai-flow { fill: none; stroke: #e64026; stroke-width: 1.5; stroke-dasharray: 5 5; animation: flow-dash 1.8s linear infinite; }
+    @keyframes flow-dash { to { stroke-dashoffset: -20; } }
+    .ai-metrics, .ai-terminal { border: 1px solid #292c33; border-radius: .55rem; background: #16181d; }
+    .ai-metrics { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .8rem; padding: .65rem; }
+    .confidence-gauge { width: 5rem; }
+    .confidence-text { fill: #f3f2ee; font: 700 18px var(--display); text-anchor: middle; }
+    .confidence-label { fill: #aaa9af; font-size: 5px; letter-spacing: .35px; text-anchor: middle; }
+    .gauge-track { fill: none; stroke: #383b42; stroke-width: 7; }
+    .gauge-value { fill: none; stroke: #e64026; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 138; stroke-dashoffset: 17; transform: rotate(-90deg); transform-origin: 40px 40px; }
+    .metric-bars { display: grid; gap: .55rem; color: #c7c7cb; font-size: .5rem; }
+    .metric-bar { height: 3px; margin-top: .25rem; overflow: hidden; border-radius: 9px; background: #363840; }
+    .metric-bar i { display: block; width: 74%; height: 100%; background: #e64026; }
+    .metric-bar.recall i { width: 94%; background: #22c55e; }
+    .ai-terminal { padding: .65rem; }
+    .prompt-pill { padding: .45rem .55rem; border-radius: .35rem; background: #0c0d10; color: #e3e1da; font-size: .49rem; line-height: 1.5; }
+    .ai-response { margin-top: .6rem; color: #b6b5ba; font-size: .48rem; line-height: 1.8; }
+    .terminal-cursor { color: #e64026; animation: blink-cursor 1s steps(2,start) infinite; }
+    @keyframes blink-cursor { to { visibility: hidden; } }
+
+    .data-visual { display: grid; grid-template-columns: .82fr 1.18fr; gap: .9rem; padding: 1rem 1.2rem; background: #f7f6f2; color: #111; }
+    .data-code-column, .data-chart-panel { min-width: 0; display: grid; gap: .6rem; align-content: start; }
+    .code-card { overflow: hidden; border: 1px solid #26262b; border-radius: .55rem; background: #141416; }
+    .code-header { padding: .5rem .65rem; border-bottom: 1px solid #303036; color: #b7b7bb; font-size: .52rem; }
+    .sql-code { margin: 0; padding: .55rem .65rem; color: #e6e5e1; font-size: clamp(.42rem,.7vw,.6rem); line-height: 1.75; white-space: pre; }
+    .sql-keyword { color: #e64026; }
+    .sql-string { color: #a3e635; }
+    .sql-comment { color: #71717a; }
+    .data-pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .data-pill { padding: .35rem .5rem; border: 1px solid #e2e0d8; border-radius: 999px; background: #fff; color: #111; font-size: .49rem; }
+    .data-chart-panel { padding: .7rem; border: 1px solid #e2e0d8; border-radius: .55rem; background: #fff; }
+    .data-chart-header { display: flex; justify-content: space-between; gap: .5rem; color: #34332f; font-size: .52rem; }
+    .chart-legend { display: flex; align-items: center; gap: .3rem; color: #66645f; font-size: .48rem; }
+    .chart-legend i { width: .4rem; height: .4rem; border-radius: 50%; background: #e64026; }
+    .data-bars { fill: #d6d4cc; transition: filter .3s ease-out, opacity .3s ease-out; }
+    .data-bars .peak { fill: #e64026; }
+    .project-window:hover .data-bars { filter: brightness(1.08); opacity: .95; }
+    .data-gridline { stroke: #e2e0d8; stroke-width: 1; }
+    .data-axis-label { fill: #77756e; font-size: 8px; }
+    .data-peak-label { fill: #e64026; font-size: 8px; font-weight: 500; }
+
+    .backend-visual { display: grid; grid-template-rows: auto 1fr; gap: .75rem; padding: 1rem 1.2rem; background: #0b0c0e; color: #e8e8eb; }
+    .request-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .6rem .7rem; border: 1px solid #242830; border-radius: .5rem; background: #16181f; }
+    .method-pill { padding: .24rem .45rem; border-radius: 999px; background: #e64026; color: white; font-size: .5rem; }
+    .request-url { min-width: 0; flex: 1; overflow-wrap: anywhere; color: #d9d9dd; font-size: .55rem; }
+    .response-badge { color: #4ade80; font-size: .52rem; white-space: nowrap; }
+    .request-meta { color: #a5a6ac; font-size: .48rem; }
+    .backend-main { display: grid; min-height: 0; grid-template-columns: 1.55fr .95fr; gap: .7rem; }
+    .json-card, .telemetry-card { min-width: 0; border: 1px solid #242830; border-radius: .5rem; background: #13151a; }
+    .json-card { display: grid; align-content: center; padding: .65rem; }
+    .json-line { display: grid; grid-template-columns: 1.5rem 1fr; gap: .45rem; min-height: 1.25rem; color: #d5d5da; font-size: .52rem; line-height: 1.55; }
+    .json-line i { color: #737782; font-style: normal; text-align: right; }
+    .json-key { color: #f2c879; }
+    .json-value { color: #a3e635; }
+    .telemetry-stack { display: grid; gap: .5rem; }
+    .telemetry-card { display: grid; align-content: center; gap: .3rem; padding: .55rem; }
+    .telemetry-card small { color: #a5a6ac; font-size: .46rem; letter-spacing: .08em; }
+    .telemetry-card strong { color: #e9e9ec; font-size: .55rem; font-weight: 400; }
+    .telemetry-progress { height: 3px; border-radius: 9px; background: #343840; }
+    .telemetry-progress i { display: block; width: 62%; height: 100%; background: #e64026; }
+    .telemetry-check { color: #4ade80 !important; }
+    .equalizer rect { fill: #e64026; }
+
+    .robotics-visual { display: grid; grid-template-columns: 1.7fr .9fr; gap: .8rem; padding: 1rem 1.2rem; background-color: #0d131a; background-image: radial-gradient(rgba(255,255,255,.12) .8px, transparent .8px); background-size: 20px 20px; color: #e2e8f0; }
+    .robot-blueprint { min-width: 0; display: grid; align-items: center; padding: .5rem; border: 1px solid rgba(226,232,240,.12); border-radius: .5rem; background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px); background-size: 20px 20px; }
+    .robot-blueprint svg { max-height: 100%; }
+    .robot-line { fill: none; stroke: #e2e8f0; stroke-width: 1.2; }
+    .robot-dimension { fill: none; stroke: #aab8ca; stroke-width: .8; stroke-dasharray: 3 3; }
+    .robot-sensor { fill: none; stroke: #e64026; stroke-width: 1.7; transform-box: fill-box; transform-origin: center; animation: sensor-pulse 2.4s ease-out infinite; }
+    .robot-core { fill: #18212b; stroke: #e64026; stroke-width: 1.5; }
+    .robot-label { fill: #dce5ef; font-size: 7px; }
+    .robot-readouts { display: grid; align-content: center; gap: .45rem; }
+    .robot-readout { display: grid; gap: .28rem; padding: .55rem; border: 1px solid rgba(226,232,240,.16); border-radius: .4rem; background: rgba(19,28,38,.9); }
+    .robot-readout small { color: #aab8ca; font-size: .45rem; letter-spacing: .07em; }
+    .robot-readout strong { color: #edf2f7; font-size: .53rem; font-weight: 400; }
+    @keyframes sensor-pulse { 0%,100% { opacity: .65; } 50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(230,64,38,.8)); } }
+
+    .default-visual { --default-bg: #f3f2ee; --default-fg: #111; position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: .8rem; padding: 1.2rem 1.4rem; overflow: hidden; background: var(--default-bg); color: var(--default-fg); }
+    .default-wireframe { position: absolute; top: -.5rem; right: -.5rem; width: min(45%,280px) !important; opacity: .08; pointer-events: none; }
+    .default-top, .default-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .default-index { font-size: clamp(1.4rem,3vw,2.4rem); letter-spacing: -.08em; }
+    .default-category { max-width: 55%; overflow: hidden; padding: .3rem .55rem; border: 1px solid currentColor; border-radius: 999px; font-size: .48rem; text-overflow: ellipsis; white-space: nowrap; }
+    .default-center { position: relative; z-index: 1; display: grid; align-content: center; max-width: 640px; }
+    .default-center h4 { margin: 0; font: 700 clamp(1.8rem,4vw,3.8rem)/.95 var(--display); letter-spacing: -.06em; }
+    .default-center p { max-width: 460px; margin: .8rem 0; color: inherit; font-size: .62rem; line-height: 1.7; opacity: .76; }
+    .default-divider { display: flex; align-items: center; gap: .5rem; }
+    .default-divider::after { height: 1px; flex: 1; background: currentColor; content: ""; opacity: .22; }
+    .default-divider i { width: .4rem; height: .4rem; border-radius: 50%; background: #e64026; }
+    .default-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .default-tags span { padding: .27rem .42rem; border: 1px solid currentColor; border-radius: 999px; font-size: .44rem; opacity: .78; }
+    .default-ready { font-size: .46rem; white-space: nowrap; }
     .project-title { font: 700 clamp(1.8rem, 3.5vw, 3.3rem)/.98 var(--display); letter-spacing: -.06em; margin: 0 0 .65rem; }
     .project-summary { max-width: 420px; margin: .5rem 0 0; font-size: .67rem; line-height: 1.7; opacity: .77; }
     .project-link { white-space: nowrap; }
@@ -271,7 +363,6 @@
       .work-intro, .focus-heading, .credentials-head { align-items: start; flex-direction: column; }
       .work-intro p { margin: 0; }
       .project { min-height: 78svh; }
-      .project-art { width: 72vw; height: 240px; top: 46%; }
       .project-bottom { align-items: start; flex-direction: column; }
       .project-link { font-size: .6rem; padding: .65rem .9rem; }
       .stack-card { position: relative; top: auto !important; min-height: 0; grid-template-columns: 1fr; gap: 1.1rem; align-content: initial; padding: 3.8rem 1.25rem 1.25rem; margin-bottom: 1rem; transform: none; }
@@ -290,6 +381,37 @@
       .footer h2 { font-size: clamp(3.8rem, 17vw, 7rem); }
       .stack-console { max-width: 560px; }
       .footer-bottom { font-size: .56rem; }
+    }
+    @media (max-width: 640px) {
+      .project { min-height: 0; grid-template-rows: auto auto auto; padding: 2rem 1rem; }
+      .project-top, .project-bottom { width: 100%; }
+      .project-top { font-size: .54rem; }
+      .project-window { width: min(90vw, 820px); aspect-ratio: auto; }
+      .project-window-body { flex: initial; overflow: visible; }
+      .project-image { height: auto; min-height: 240px; }
+      .project-bottom { flex-direction: column; align-items: flex-start; }
+      .project-window:hover { transform: none; }
+      .fintech-visual { grid-template-rows: auto auto auto; }
+      .fintech-kpis { grid-template-columns: 1fr; }
+      .fintech-kpi { grid-template-columns: 1fr auto; align-items: center; }
+      .fintech-kpi span { grid-column: 1 / -1; }
+      .fintech-middle { grid-template-columns: 1fr; }
+      .fintech-chart { min-height: 140px; }
+      .fintech-status { flex-wrap: wrap; font-size: .43rem; }
+      .ai-visual, .data-visual, .robotics-visual { grid-template-columns: 1fr; }
+      .ai-diagram { max-height: 270px; }
+      .ai-side { grid-template-columns: 1fr; }
+      .data-code-column { grid-row: 2; }
+      .data-chart-panel { grid-row: 1; }
+      .sql-code { font-size: .55rem; }
+      .backend-visual { grid-template-rows: auto auto; }
+      .backend-main { grid-template-columns: 1fr; }
+      .json-line { font-size: .48rem; }
+      .telemetry-stack { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .robot-blueprint { min-height: 220px; }
+      .robot-readouts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .default-visual { min-height: 330px; }
+      .default-bottom { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 360px) {
       .nav-links a { padding-inline: .25rem; font-size: .45rem; }
@@ -555,6 +677,154 @@
       const focusTemplate = focusContainer.querySelector(".stack-card").cloneNode(true);
       const projectColors = ["#4a1914", "#141414", "#b8c0c8", "#1e241e", "#dfd3c3", "#dde2dd"];
       const lightProjectColors = new Set([2, 4, 5]);
+      const escapeHtml = (value) => String(value == null ? "" : value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+      const resolveVisualType = (project) => {
+        const selected = window.PortfolioContent.visualTypes.includes(project.visualType)
+          ? project.visualType
+          : "auto";
+        if (selected !== "auto") return selected;
+        const text = [project.title, project.category].concat(project.tags || []).join(" ").toLowerCase();
+        const matches = (keywords) => keywords.some((keyword) => text.includes(keyword));
+        if (matches(["robotics", "hardware", "cad", "embedded", "control", "mechanical", "iot"])) return "robotics";
+        if (matches(["ai", "ml", "llm", "copilot", "agent", "nlp", "forecast", "model"])) return "ai";
+        if (matches(["data", "analytics", "sql", "pandas", "dashboard", "notebook", "etl"])) return "data";
+        if (matches(["fintech", "finance", "ledger", "expense", "payment", "banking"])) return "fintech";
+        if (matches(["backend", "api", "cloud", "server", "microservice", "devops", "spring", "java"])) return "backend";
+        return "default";
+      };
+      const renderProjectVisual = (project, index) => {
+        const title = escapeHtml(project.title);
+        const category = escapeHtml(project.category);
+        const slug = escapeHtml(project.slug);
+        const tags = Array.isArray(project.tags) ? project.tags : [];
+        const safeTags = tags.map(escapeHtml);
+        const tag = (tagIndex, fallback) => safeTags[tagIndex] || escapeHtml(fallback);
+        const visualType = resolveVisualType(project);
+        const visualId = slug + "-" + (index + 1);
+        const templates = {
+          fintech: () => `<div class="visual fintech-visual">
+            <div class="fintech-kpis">
+              <div class="fintech-kpi"><span>NET BALANCE</span><strong>₹1,42,850.00</strong><small class="delta-pill">+12.4%</small></div>
+              <div class="fintech-kpi"><span>MONTHLY INFLOW</span><strong>₹68,400.00</strong><small>14 credits</small></div>
+              <div class="fintech-kpi"><span>BURN / OUTFLOW</span><strong>₹31,220.00</strong><small>On budget</small></div>
+            </div>
+            <div class="fintech-middle">
+              <div class="fintech-stream">
+                <div class="transaction-row"><i class="transaction-dot"></i><div class="transaction-copy"><strong>UPI · Settlement</strong><small>${tag(0, "FINTECH")}</small></div><b class="transaction-amount">+₹24,000</b></div>
+                <div class="transaction-row"><i class="transaction-dot"></i><div class="transaction-copy"><strong>Cloud · Render Pro</strong><small>${tag(1, "CLOUD")}</small></div><b class="transaction-amount">-₹1,490</b></div>
+                <div class="transaction-row"><i class="transaction-dot"></i><div class="transaction-copy"><strong>Recurring · SIP Auto</strong><small>${tag(2, "SAVINGS")}</small></div><b class="transaction-amount">-₹5,000</b></div>
+              </div>
+              <div class="fintech-chart"><svg viewBox="0 0 240 110" role="presentation" aria-hidden="true">
+                <defs><linearGradient id="spark-fill-${visualId}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e64026" stop-opacity=".38"/><stop offset="1" stop-color="#e64026" stop-opacity="0"/></linearGradient></defs>
+                <path class="chart-grid" d="M8 25H232M8 55H232M8 85H232"/>
+                <path class="spark-area" d="M10 82C30 76 41 55 64 61S97 82 121 53S159 47 181 32S211 39 228 18V101H10Z" style="fill:url(#spark-fill-${visualId})"/>
+                <path class="spark-line preview-accent" d="M10 82C30 76 41 55 64 61S97 82 121 53S159 47 181 32S211 39 228 18"/>
+                <circle class="spark-ring" cx="228" cy="18" r="5"/><circle cx="228" cy="18" r="3" fill="#e64026"/>
+              </svg></div>
+            </div>
+            <div class="fintech-status"><span>LEDGER SYNCED · POSTGRESQL ACID</span><span>${escapeHtml(tags.slice(0, 3).join(" · "))}</span></div>
+          </div>`,
+          ai: () => `<div class="visual ai-visual">
+            <div class="ai-pipeline"><span class="visual-kicker">PIPELINE ARCHITECTURE</span>
+              <svg class="ai-diagram" viewBox="0 0 360 220" role="presentation" aria-hidden="true">
+                <path class="ai-flow" d="M180 42V64M180 102V112H88V130M180 112H272V130M88 166V174H180V182M272 166V174H180"/>
+                <rect class="ai-node" x="105" y="8" width="150" height="34" rx="7"/><text class="ai-node-label" x="180" y="23" text-anchor="middle">USER QUERY / INPUT</text><text class="ai-node-meta" x="180" y="34" text-anchor="middle">NATURAL LANGUAGE</text>
+                <rect class="ai-node" x="95" y="64" width="170" height="38" rx="7"/><text class="ai-node-label" x="180" y="81" text-anchor="middle">ORCHESTRATOR</text><text class="ai-node-meta" x="180" y="93" text-anchor="middle">${tag(0, "FastAPI")}</text>
+                <rect class="ai-node" x="12" y="130" width="152" height="36" rx="7"/><text class="ai-node-label" x="88" y="151" text-anchor="middle">VECTOR / DB</text>
+                <rect class="ai-node" x="196" y="130" width="152" height="36" rx="7"/><text class="ai-node-label" x="272" y="151" text-anchor="middle">EXTERNAL API</text>
+                <rect class="ai-node-highlight preview-accent" x="110" y="182" width="140" height="32" rx="7"/><text class="ai-node-label" x="180" y="202" text-anchor="middle">STRUCTURED OUTPUT</text>
+              </svg>
+            </div>
+            <div class="ai-side">
+              <div class="ai-metrics">
+                <svg class="confidence-gauge" viewBox="0 0 80 80" role="presentation" aria-hidden="true"><circle class="gauge-track" cx="40" cy="40" r="22"/><circle class="gauge-value preview-accent" cx="40" cy="40" r="22"/><text class="confidence-text" x="40" y="44">88</text><text class="confidence-label" x="40" y="57">CONFIDENCE / SCORE</text></svg>
+                <div class="metric-bars"><div>Latency: 142ms<div class="metric-bar"><i></i></div></div><div>Recall: 94.2%<div class="metric-bar recall"><i></i></div></div></div>
+              </div>
+              <div class="ai-terminal"><div class="visual-kicker">LIVE INFERENCE · ${category}</div><div class="prompt-pill">&gt; Analyze monthly variance &amp; forecast next 30d</div><div class="ai-response">Variance isolated across 4 categories.<br>Projected cash flow: +8.2% <span class="terminal-cursor">|</span></div></div>
+            </div>
+          </div>`,
+          data: () => `<div class="visual data-visual">
+            <div class="data-code-column"><div class="code-card"><div class="code-header">query.sql · pandas</div><pre class="sql-code"><span><b class="sql-keyword">SELECT</b> category,</span>
+  <span><b class="sql-keyword">ROUND</b>(<b class="sql-keyword">SUM</b>(amount), 2) <b class="sql-keyword">AS</b> total,</span>
+  <span><b class="sql-keyword">COUNT</b>(*) <b class="sql-keyword">AS</b> tx_count</span>
+<span><b class="sql-keyword">FROM</b> transactions</span>
+<span><b class="sql-keyword">WHERE</b> month &gt;= <b class="sql-keyword">DATE_TRUNC</b>(<span class="sql-string">'month'</span>, <b class="sql-keyword">NOW</b>())</span>
+<span><b class="sql-keyword">GROUP BY</b> 1 <b class="sql-keyword">ORDER BY</b> 2 <b class="sql-keyword">DESC</b>;</span></pre></div>
+              <div class="data-pills"><span class="data-pill">ROWS: 12,480</span><span class="data-pill">SAVINGS: 28.4%</span><span class="data-pill">${tag(0, "DATA")}</span></div>
+            </div>
+            <div class="data-chart-panel"><div class="data-chart-header"><strong>DISTRIBUTION BY PERIOD</strong><span class="chart-legend"><i></i> Peak</span></div>
+              <svg viewBox="0 0 320 190" role="img" aria-label="Weekly distribution bar chart">
+                <path class="data-gridline" d="M45 30H310M45 65H310M45 100H310M45 135H310"/>
+                <g class="data-axis-label"><text x="5" y="138">0k</text><text x="5" y="103">20k</text><text x="5" y="68">40k</text><text x="5" y="33">60k</text></g>
+                <g class="data-bars">
+                  <rect x="57" y="98" width="20" height="47" rx="4"/><rect x="91" y="78" width="20" height="67" rx="4"/><rect x="125" y="60" width="20" height="85" rx="4"/>
+                  <rect class="peak preview-accent" x="159" y="38" width="20" height="107" rx="4"/><text class="data-peak-label" x="157" y="31">58k</text>
+                  <rect x="193" y="53" width="20" height="92" rx="4"/><rect class="peak preview-accent" x="227" y="27" width="20" height="118" rx="4"/><text class="data-peak-label" x="225" y="20">64k</text>
+                  <rect x="261" y="65" width="20" height="80" rx="4"/>
+                </g>
+                <g class="data-axis-label"><text x="58" y="164">W1</text><text x="92" y="164">W2</text><text x="126" y="164">W3</text><text x="160" y="164">W4</text><text x="194" y="164">W5</text><text x="228" y="164">W6</text><text x="262" y="164">W7</text></g>
+              </svg>
+              <span class="visual-kicker">${title} · ${escapeHtml(tags.slice(0, 2).join(" / "))}</span>
+            </div>
+          </div>`,
+          backend: () => {
+            const stackTags = [tag(0, "FastAPI"), tag(1, "PostgreSQL"), tag(2, "Docker")];
+            const jsonLine = (number, content) => `<span class="json-line"><i>${number}</i><span>${content}</span></span>`;
+            return `<div class="visual backend-visual">
+              <div class="request-bar"><span class="method-pill">GET</span><code class="request-url">/api/v1/${slug}/status</code><span class="response-badge">● 200 OK</span><span class="request-meta">34ms · application/json</span></div>
+              <div class="backend-main"><div class="json-card">
+                ${jsonLine("01", "<b>{</b>")}
+                ${jsonLine("02", `&nbsp; <span class="json-key">"service"</span>: <span class="json-value">"${title}"</span>,`)}
+                ${jsonLine("03", `&nbsp; <span class="json-key">"status"</span>: <span class="json-value">"healthy"</span>,`)}
+                ${jsonLine("04", `&nbsp; <span class="json-key">"stack"</span>: [`)}
+                ${jsonLine("05", `&nbsp;&nbsp;&nbsp; <span class="json-value">"${stackTags[0]}"</span>,`)}
+                ${jsonLine("06", `&nbsp;&nbsp;&nbsp; <span class="json-value">"${stackTags[1]}"</span>, <span class="json-value">"${stackTags[2]}"</span>] ,`)}
+                ${jsonLine("07", `&nbsp; <span class="json-key">"uptime"</span>: <span class="json-value">"99.98%"</span>,`)}
+                ${jsonLine("08", `&nbsp; <span class="json-key">"region"</span>: <span class="json-value">"ap-south-1"</span>`)}
+                ${jsonLine("09", "<b>}</b>")}
+              </div>
+              <div class="telemetry-stack">
+                <div class="telemetry-card"><small>THROUGHPUT</small><strong>1,240 req/s</strong><svg class="equalizer" viewBox="0 0 100 22" role="presentation" aria-hidden="true"><rect x="2" y="13" width="6" height="9" rx="1"/><rect x="12" y="7" width="6" height="15" rx="1"/><rect x="22" y="10" width="6" height="12" rx="1"/><rect x="32" y="3" width="6" height="19" rx="1"/><rect x="42" y="8" width="6" height="14" rx="1"/><rect x="52" y="5" width="6" height="17" rx="1"/><rect x="62" y="11" width="6" height="11" rx="1"/><rect x="72" y="2" width="6" height="20" rx="1"/><rect x="82" y="7" width="6" height="15" rx="1"/><rect x="92" y="10" width="6" height="12" rx="1"/></svg></div>
+                <div class="telemetry-card"><small>DATABASE</small><strong>PostgreSQL · Pool 12/20</strong><div class="telemetry-progress"><i></i></div></div>
+                <div class="telemetry-card"><small>DEPLOY</small><strong class="telemetry-check">✓ CI/CD Passing</strong></div>
+              </div></div>
+            </div>`;
+          },
+          robotics: () => `<div class="visual robotics-visual">
+            <div class="robot-blueprint"><svg viewBox="0 0 380 230" role="img" aria-label="${title} mechanical chassis and control schematic">
+              <path class="robot-dimension" d="M66 31H314M66 25v12M314 25v12M38 57V190M32 57h12M32 190h12"/>
+              <text class="robot-label" x="175" y="24">280mm</text><text class="robot-label" x="14" y="126" transform="rotate(-90 14 126)">195mm</text>
+              <path class="robot-line" d="M90 62h200v124H90zM76 77h14v32H76zM290 77h14v32h-14zM76 139h14v32H76zM290 139h14v32h-14z"/>
+              <rect class="robot-line" x="99" y="73" width="24" height="28" rx="4"/><rect class="robot-line" x="257" y="73" width="24" height="28" rx="4"/>
+              <rect class="robot-line" x="99" y="147" width="24" height="28" rx="4"/><rect class="robot-line" x="257" y="147" width="24" height="28" rx="4"/>
+              <rect class="robot-core" x="151" y="100" width="78" height="48" rx="6"/><text class="robot-label" x="190" y="120" text-anchor="middle">MCU / PID</text><text class="robot-label" x="190" y="134" text-anchor="middle">CONTROL CORE</text>
+              <path class="robot-line" d="M123 87h28m78 0h28M123 161h28m78 0h28M123 87v74m134-74v74M151 124h-18v-22h-10m106 22h18v22h10"/>
+              <path class="robot-sensor" d="M156 73Q190 35 224 73"/><path class="robot-sensor" d="M169 73Q190 52 211 73" style="animation-delay:.45s"/>
+              <circle cx="190" cy="70" r="3.5" fill="#e64026"/>
+              <path class="robot-line" d="M8 8h14M15 1v14M358 8h14M365 1v14M8 222h14M15 215v14M358 222h14M365 215v14"/>
+            </svg></div>
+            <div class="robot-readouts">
+              <div class="robot-readout"><small>CONTROL LOOP</small><strong>PID · 250 Hz</strong></div>
+              <div class="robot-readout"><small>CHASSIS MASS</small><strong>4.20 kg · Al-6061</strong></div>
+              <div class="robot-readout"><small>DOF / DRIVE</small><strong>4WD · Encoded</strong></div>
+              <div class="robot-readout"><small>STACK</small><strong>${escapeHtml(tags.slice(0, 2).join(" / "))}</strong></div>
+            </div>
+          </div>`,
+          default: () => `<div class="visual default-visual">
+            <svg class="default-wireframe" viewBox="0 0 240 240" role="presentation" aria-hidden="true"><circle cx="120" cy="120" r="98" fill="none" stroke="currentColor"/><circle cx="120" cy="120" r="72" fill="none" stroke="currentColor"/><circle cx="120" cy="120" r="46" fill="none" stroke="currentColor"/><path d="M0 30 210 240M30 0l210 210M20 220 220 20M0 180 180 0" fill="none" stroke="currentColor"/></svg>
+            <div class="default-top"><span class="default-index">${String(index + 1).padStart(2, "0")}</span><span class="default-category">${category}</span></div>
+            <div class="default-center"><h4>${title}</h4><p>${escapeHtml(project.description)}</p><span class="default-divider"><i></i></span></div>
+            <div class="default-bottom"><div class="default-tags">${safeTags.map((item) => `<span>${item}</span>`).join("")}</div><span class="default-ready">${project.link ? "LIVE / REPO READY ↗" : "PROJECT OVERVIEW / STATIC"}</span></div>
+          </div>`
+        };
+        return { type: visualType, markup: templates[visualType]() };
+      };
       const projectHref = (value) => {
         if (!value) return "#contact";
         try {
@@ -584,15 +854,44 @@
           card.querySelector(".project-count").textContent = "Selected work · " + (index + 1) + " / " + projects.length;
           card.querySelector(".project-top span:last-child").textContent = project.category;
           card.querySelector(".project-marquee").textContent = project.title.toUpperCase() + " — " + project.title.toUpperCase() + " —";
-          const visualTemplate = document.getElementById("visual-" + project.visual) || document.getElementById("visual-ledger");
-          const visual = document.importNode(visualTemplate.content, true).firstElementChild;
-          visual.querySelector("[data-preview-title]").textContent = project.title + " / " + project.category;
-          card.querySelector(".project-art").replaceWith(visual);
+          const windowFrame = document.createElement("div");
+          windowFrame.className = "project-window";
+          windowFrame.dataset.visualType = resolveVisualType(project);
+          windowFrame.setAttribute("aria-label", project.title + " project preview");
+          const titleBar = document.createElement("div");
+          titleBar.className = "project-window-bar";
+          const breadcrumb = document.createElement("span");
+          breadcrumb.className = "window-breadcrumb";
+          breadcrumb.textContent = project.category + " // " + project.title;
+          const chrome = document.createElement("span");
+          chrome.className = "window-chrome";
+          chrome.setAttribute("aria-hidden", "true");
+          chrome.innerHTML = "<i></i><i></i><i></i>";
+          const badge = document.createElement("span");
+          badge.className = "window-badge";
+          badge.textContent = project.year || "STATIC PREVIEW";
+          titleBar.append(breadcrumb, chrome, badge);
+          const body = document.createElement("div");
+          body.className = "project-window-body";
+          if (project.image) {
+            const image = document.createElement("img");
+            image.className = "project-image";
+            image.src = project.image;
+            image.alt = project.title;
+            image.loading = "lazy";
+            body.appendChild(image);
+          } else {
+            const rendered = renderProjectVisual(project, index);
+            windowFrame.dataset.visualType = rendered.type;
+            body.innerHTML = rendered.markup;
+          }
+          windowFrame.append(titleBar, body);
+          card.querySelector(".project-art").replaceWith(windowFrame);
           const title = card.querySelector(".project-title");
           title.id = titleId;
           title.textContent = project.title;
           card.querySelector(".project-bottom .eyebrow").textContent =
-            String(index + 1).padStart(2, "0") + " / " + project.tags;
+            String(index + 1).padStart(2, "0") + " / " + project.tags.join(" · ");
           card.querySelector(".project-summary").textContent = project.description;
           const link = card.querySelector(".project-link");
           const hasLink = Boolean(project.link);

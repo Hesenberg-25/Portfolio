@@ -1,8 +1,8 @@
 window.PORTFOLIO_DEPLOYED_CONTENT = {
   "about": {
-    "eyebrow": "ECE undergraduate · PICT Pune",
-    "headline": "Backend systems that scale with data.",
-    "description": "I'm Durvesh Patil, an ECE undergraduate at PICT building reliable APIs, SQL pipelines, and fintech tools. Engineered for clarity, speed, and real-world impact."
+    "eyebrow": "ECE sophomore undergraduate · PICT Pune",
+    "headline": "Backend systems that turn data, ML, and LLMs into scalable products.",
+    "description": "I'm Durvesh Patil, an ECE undergraduate at PICT building reliable APIs, SQL pipelines, and ML/LLM-powered fintech tools—backed by strong fundamentals in DSA. Engineered for clarity, speed, and real-world impact."
   },
   "focusIntro": {
     "eyebrow": "03 — Core focus & capabilities",
@@ -21,64 +21,91 @@ window.PORTFOLIO_DEPLOYED_CONTENT = {
     {
       "label": "Resume on request",
       "url": "mailto:durveshspatil5@gmail.com?subject=Resume%20request"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/Heisenberg5/"
     }
   ],
   "projects": [
     {
       "title": "TrueBalance",
       "category": "FINTECH / API",
-      "tags": "FINTECH · PYTHON · FASTAPI · SQL",
+      "tags": [
+        "FINTECH",
+        "PYTHON",
+        "FASTAPI",
+        "SQL"
+      ],
       "description": "Expense-tracking API and live app for clearer day-to-day money decisions.",
       "link": "https://github.com/Hesenberg25/TrueBalance",
-      "visual": "ledger"
+      "visual": "ledger",
+      "visualType": "fintech",
+      "image": "",
+      "slug": "truebalance",
+      "year": ""
     },
     {
       "title": "AI Cash-Flow Copilot",
       "category": "HACKATHON / FINTECH",
-      "tags": "TECHFIESTA FT-05 · FASTAPI · FIRESTORE",
+      "tags": [
+        "TECHFIESTA FT-05",
+        "FASTAPI",
+        "FIRESTORE"
+      ],
       "description": "Personal financial health, forecasting, and natural-language queries, built for Techfiesta.",
       "link": "",
-      "visual": "assistant"
+      "visual": "assistant",
+      "visualType": "ai",
+      "image": "",
+      "slug": "ai-cash-flow-copilot",
+      "year": ""
     },
     {
       "title": "Personal Spending Dashboard",
       "category": "DATA / ANALYSIS",
-      "tags": "PYTHON · SQL · PANDAS · NUMPY",
+      "tags": [
+        "PYTHON",
+        "SQL",
+        "PANDAS",
+        "NUMPY"
+      ],
       "description": "A financial modeling notebook exploring spending data with a Python and SQL toolkit.",
       "link": "https://github.com/Hesenberg-25/FinTech_Projects_Phase2",
-      "visual": "analytics"
+      "visual": "analytics",
+      "visualType": "data",
+      "image": "",
+      "slug": "personal-spending-dashboard",
+      "year": ""
     },
     {
       "title": "PICT Robotics Club",
       "category": "ROBOTICS / DESIGN",
-      "tags": "MECHANICAL CAD · ROBOTICS",
+      "tags": [
+        "MECHANICAL CAD",
+        "ROBOTICS"
+      ],
       "description": "Mechanical chassis design and intelligent control systems with the PICT Robotics Club.",
       "link": "",
-      "visual": "robotics"
-    },
-    {
-      "title": "Market Direction ML Predictor",
-      "category": "MACHINE LEARNING",
-      "tags": "PYTHON · NUMPY · SCIKIT-LEARN",
-      "description": "A linear-regression pipeline exploring feature scaling and gradient descent.",
-      "link": "",
-      "visual": "model"
-    },
-    {
-      "title": "Carbon Footprint Platform",
-      "category": "CLOUD / CLIMATE",
-      "tags": "PROMPTWARS · PYTHON · CLOUD RUN",
-      "description": "Cloud Run backend and prompt-engineering workflow, built for PromptWars.",
-      "link": "",
-      "visual": "cloud"
+      "visual": "robotics",
+      "visualType": "robotics",
+      "image": "",
+      "slug": "pict-robotics-club",
+      "year": ""
     },
     {
       "title": "Tea Spill it",
       "category": "Real time chat application",
-      "tags": "Redis springboot",
+      "tags": [
+        "Redis springboot"
+      ],
       "description": "this is a real time chatting software just like whastapp",
       "link": "",
-      "visual": "cloud"
+      "visual": "model",
+      "visualType": "backend",
+      "image": "",
+      "slug": "tea-spill-it",
+      "year": ""
     }
   ],
   "focusAreas": [
@@ -153,12 +180,20 @@ window.PORTFOLIO_DEPLOYED_CONTENT = {
       "detail": "Fintech Hackathon · AI Cash-Flow Copilot"
     },
     {
-      "title": "PromptWars Virtual",
-      "detail": "Google for Developers"
-    },
-    {
       "title": "SWAYAM–NPTEL",
       "detail": "Intelligent Control of Robotic Systems · Quantum Computation · German I"
+    },
+    {
+      "title": "Code Apex Hackethon'26",
+      "detail": "Skill report · Backend Lead"
+    },
+    {
+      "title": "TechRush '26 IEEE Hackethon",
+      "detail": "Ml model Development · FastAPI backend"
+    },
+    {
+      "title": "Robotics LFR",
+      "detail": "Mechanical Assembly · CAD Design · Prototyping"
     }
   ]
 };

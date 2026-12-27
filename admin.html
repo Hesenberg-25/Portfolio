@@ -45,6 +45,7 @@
     .field input,.field textarea,.field select { width:100%; min-height:2.6rem; padding:.7rem .75rem; border:1px solid var(--line); border-radius:3px; background:var(--surface); color:var(--ink); font-size:.7rem; }
     .field textarea { min-height:5rem; resize:vertical; }
     .field input:focus,.field textarea:focus { border-color:var(--red); outline:none; }
+    .field-help { display:block; margin-top:.35rem; color:var(--muted); font-size:.58rem; }
     .actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:2.5rem; padding:.6rem .9rem; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:var(--paper); font-size:.65rem; cursor:pointer; transition:.2s; }
     .button[hidden] { display:none; }
@@ -113,17 +114,19 @@
             <input type="hidden" name="index">
             <label class="field"><span>Project title</span><input name="title" required maxlength="100" placeholder="Project name"></label>
             <label class="field"><span>Category</span><input name="category" required maxlength="60" placeholder="FINTECH / API"></label>
-            <label class="field"><span>Tech / metadata</span><input name="tags" required maxlength="120" placeholder="PYTHON · FASTAPI · SQL"></label>
+            <label class="field"><span>Tech tags (comma-separated)</span><input name="tags" required maxlength="240" placeholder="Python, FastAPI, SQL"></label>
             <label class="field"><span>Short description</span><textarea name="description" required maxlength="300" placeholder="What does it do?"></textarea></label>
             <label class="field"><span>Project or repository URL (optional)</span><input name="link" maxlength="300" placeholder="https://github.com/you/project"></label>
-            <label class="field"><span>Preview illustration</span><select name="visual" required>
-              <option value="ledger">Financial ledger / transactions</option>
-              <option value="assistant">AI assistant / chat</option>
-              <option value="analytics">Analytics / dashboard</option>
-              <option value="robotics">Robotics / chassis drawing</option>
-              <option value="model">Machine learning / model plot</option>
-              <option value="cloud">Cloud / architecture flow</option>
+            <label class="field"><span>Visual template</span><select name="visualType" required>
+              <option value="auto">Auto (by category)</option>
+              <option value="fintech">Fintech</option>
+              <option value="ai">AI / ML</option>
+              <option value="data">Data / SQL</option>
+              <option value="backend">Backend / API</option>
+              <option value="robotics">Robotics / CAD</option>
+              <option value="default">Editorial default</option>
             </select></label>
+            <label class="field"><span>Custom image URL (optional)</span><input name="image" type="url" maxlength="500" placeholder="https://example.com/preview.jpg"><small class="field-help">Leave blank to use the auto-generated category visual.</small></label>
             <div class="actions"><button class="button" type="submit" id="save-project">Save project</button><button class="button subtle" type="button" id="cancel-project" hidden>Cancel edit</button></div>
           </form>
           <div class="item-list" id="projects-list" aria-live="polite"></div>
@@ -283,7 +286,7 @@
         content.projects.forEach((project, index) => {
           projectList.appendChild(createItem(
             project.title,
-            project.category + " · " + project.visual + " · " + project.description,
+            project.category + " · " + project.visualType + " · " + project.description,
             index,
             editProject,
             (itemIndex) => {
@@ -384,16 +387,26 @@
           return false;
         }
       };
+      const slugify = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+      const isAllowedImage = (value) => {
+        if (!value) return true;
+        try {
+          return ["http:", "https:"].includes(new URL(value).protocol);
+        } catch (error) {
+          return false;
+        }
+      };
 
       function editProject(index) {
         const project = content.projects[index];
         projectForm.elements.index.value = String(index);
         projectForm.elements.title.value = project.title;
         projectForm.elements.category.value = project.category;
-        projectForm.elements.tags.value = project.tags;
+        projectForm.elements.tags.value = project.tags.join(", ");
         projectForm.elements.description.value = project.description;
         projectForm.elements.link.value = project.link;
-        projectForm.elements.visual.value = project.visual;
+        projectForm.elements.visualType.value = project.visualType;
+        projectForm.elements.image.value = project.image;
         document.getElementById("save-project").textContent = "Update project";
         document.getElementById("cancel-project").hidden = false;
         projectForm.elements.title.focus();
@@ -464,23 +477,35 @@
         if (!projectForm.reportValidity()) return;
         const formData = new FormData(projectForm);
         const link = String(formData.get("link")).trim();
+        const image = String(formData.get("image")).trim();
         if (link) {
           if (!isAllowedLink(link)) {
             setStatus("Project links must use http://, https://, or mailto:.", true);
             return;
           }
         }
+        if (!isAllowedImage(image)) {
+          setStatus("Custom preview images must use http:// or https://.", true);
+          return;
+        }
+        const title = String(formData.get("title")).trim();
         const project = {
-          title: String(formData.get("title")).trim(),
+          title,
           category: String(formData.get("category")).trim(),
-          tags: String(formData.get("tags")).trim(),
+          tags: String(formData.get("tags")).split(/[,\n]+/).map((tag) => tag.trim()).filter(Boolean),
           description: String(formData.get("description")).trim(),
           link,
-          visual: String(formData.get("visual"))
+          visualType: String(formData.get("visualType")),
+          image,
+          slug: slugify(title),
+          year: ""
         };
         const index = projectForm.elements.index.value;
         if (index === "") content.projects.push(project);
-        else content.projects[Number(index)] = project;
+        else {
+          project.year = content.projects[Number(index)].year || "";
+          content.projects[Number(index)] = project;
+        }
         saveContent("Project saved in this browser.");
         clearProjectForm();
       });
