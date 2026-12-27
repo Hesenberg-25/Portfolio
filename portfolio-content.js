@@ -1,6 +1,8 @@
 (() => {
   const storageKey = "durvesh-portfolio-content-v1";
   const visualTypes = ["auto", "fintech", "ai", "data", "backend", "robotics", "default"];
+  const maxProjectImageDataLength = 1200000;
+  const maxTotalImageDataLength = 2500000;
   const defaults = window.PORTFOLIO_DEPLOYED_CONTENT || {
     about: {
       eyebrow: "ECE undergraduate · PICT Pune",
@@ -26,6 +28,7 @@
         link: "https://github.com/Hesenberg25/TrueBalance",
         visualType: "auto",
         image: "",
+        imageData: "",
         slug: "truebalance",
         year: ""
       },
@@ -37,6 +40,7 @@
         link: "",
         visualType: "auto",
         image: "",
+        imageData: "",
         slug: "ai-cash-flow-copilot",
         year: ""
       },
@@ -48,6 +52,7 @@
         link: "https://github.com/Hesenberg-25/FinTech_Projects_Phase2",
         visualType: "auto",
         image: "",
+        imageData: "",
         slug: "personal-spending-dashboard",
         year: ""
       },
@@ -59,6 +64,7 @@
         link: "",
         visualType: "auto",
         image: "",
+        imageData: "",
         slug: "pict-robotics-club",
         year: ""
       },
@@ -70,6 +76,7 @@
         link: "",
         visualType: "auto",
         image: "",
+        imageData: "",
         slug: "market-direction-ml-predictor",
         year: ""
       },
@@ -81,6 +88,7 @@
         link: "",
         visualType: "auto",
         image: "",
+        imageData: "",
         slug: "carbon-footprint-platform",
         year: ""
       }
@@ -144,6 +152,9 @@
       return false;
     }
   };
+  const isImageData = (value) => !value ||
+    (value.length <= maxProjectImageDataLength &&
+      /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(value));
   const isValidContent = (content) =>
     isObject(content) &&
     isObject(content.about) &&
@@ -154,11 +165,12 @@
     content.profileLinks.every((item) => item && typeof item.label === "string" && typeof item.url === "string") &&
     Array.isArray(content.projects) &&
     content.projects.every((item) =>
-      item && ["title", "category", "description", "link", "image", "slug", "year"].every((key) => typeof item[key] === "string") &&
+      item && ["title", "category", "description", "link", "image", "imageData", "slug", "year"].every((key) => typeof item[key] === "string") &&
       Array.isArray(item.tags) && item.tags.every((tag) => typeof tag === "string") &&
       visualTypes.includes(item.visualType) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) &&
-      isImageUrl(item.image)
+      isImageUrl(item.image) && isImageData(item.imageData)
     ) &&
+    content.projects.reduce((total, item) => total + item.imageData.length, 0) <= maxTotalImageDataLength &&
     Array.isArray(content.focusAreas) &&
     content.focusAreas.every((item) =>
       item && ["category", "title", "description"].every((key) => typeof item[key] === "string") &&
@@ -199,6 +211,7 @@
           ? project.visualType
           : legacyVisualTypes[legacyVisual] || "auto",
         image: typeof project.image === "string" ? project.image : "",
+        imageData: typeof project.imageData === "string" ? project.imageData : "",
         slug: typeof project.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug)
           ? project.slug
           : slugify(project.title),

@@ -45,7 +45,9 @@
     .field input,.field textarea,.field select { width:100%; min-height:2.6rem; padding:.7rem .75rem; border:1px solid var(--line); border-radius:3px; background:var(--surface); color:var(--ink); font-size:.7rem; }
     .field textarea { min-height:5rem; resize:vertical; }
     .field input:focus,.field textarea:focus { border-color:var(--red); outline:none; }
+    .field input[type="file"] { padding:.45rem; }
     .field-help { display:block; margin-top:.35rem; color:var(--muted); font-size:.58rem; }
+    .field-help[data-error="true"] { color:var(--danger); }
     .actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:2.5rem; padding:.6rem .9rem; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:var(--paper); font-size:.65rem; cursor:pointer; transition:.2s; }
     .button[hidden] { display:none; }
@@ -126,7 +128,10 @@
               <option value="robotics">Robotics / CAD</option>
               <option value="default">Editorial default</option>
             </select></label>
-            <label class="field"><span>Custom image URL (optional)</span><input name="image" type="url" maxlength="500" placeholder="https://example.com/preview.jpg"><small class="field-help">Leave blank to use the auto-generated category visual.</small></label>
+            <label class="field"><span>Custom image URL (optional)</span><input name="image" type="url" maxlength="500" placeholder="https://example.com/preview.jpg"><small class="field-help">A local image, if selected below, takes priority over this URL.</small></label>
+            <label class="field"><span>Or choose an image from this device</span><input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp"><small class="field-help" id="project-image-status" aria-live="polite">Images are embedded in the export, not uploaded here; they become public after redeployment.</small></label>
+            <input name="imageData" type="hidden">
+            <div class="actions"><button class="button subtle" type="button" id="remove-project-image" hidden>Remove local image</button></div>
             <div class="actions"><button class="button" type="submit" id="save-project">Save project</button><button class="button subtle" type="button" id="cancel-project" hidden>Cancel edit</button></div>
           </form>
           <div class="item-list" id="projects-list" aria-live="polite"></div>
@@ -206,11 +211,30 @@
       const achievementList = document.getElementById("achievements-list");
       const focusList = document.getElementById("focus-list-admin");
       const profileList = document.getElementById("profiles-list");
+      const imageFileInput = projectForm.elements.imageFile;
+      const imageDataInput = projectForm.elements.imageData;
+      const imageStatus = document.getElementById("project-image-status");
+      const removeImageButton = document.getElementById("remove-project-image");
+      const saveProjectButton = document.getElementById("save-project");
+      const maxImageFileSize = 8 * 1024 * 1024;
+      const maxProjectImageDataLength = 1200000;
+      const maxTotalImageDataLength = 2500000;
+      let imageProcessing = false;
+      let imageTaskId = 0;
       let content;
 
       const setStatus = (message, isError) => {
         status.textContent = message;
         status.dataset.error = String(Boolean(isError));
+      };
+      const setImageStatus = (message, isError) => {
+        imageStatus.textContent = message;
+        imageStatus.dataset.error = String(Boolean(isError));
+      };
+      const cancelImageProcessing = () => {
+        imageTaskId += 1;
+        imageProcessing = false;
+        saveProjectButton.disabled = false;
       };
 
       try {
@@ -356,7 +380,12 @@
       };
 
       const clearProjectForm = () => {
+        cancelImageProcessing();
         projectForm.reset();
+        imageDataInput.value = "";
+        imageStatus.dataset.error = "false";
+        imageStatus.textContent = "Images are embedded in the export, not uploaded here; they become public after redeployment.";
+        removeImageButton.hidden = true;
         projectForm.elements.index.value = "";
         document.getElementById("save-project").textContent = "Save project";
         document.getElementById("cancel-project").hidden = true;
@@ -396,8 +425,98 @@
           return false;
         }
       };
+      imageFileInput.addEventListener("change", () => {
+        const file = imageFileInput.files && imageFileInput.files[0];
+        if (!file) return;
+        const taskId = ++imageTaskId;
+        imageProcessing = false;
+        saveProjectButton.disabled = false;
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+          imageFileInput.value = "";
+          setImageStatus("Choose a PNG, JPEG, or WebP image.", true);
+          return;
+        }
+        if (file.size > maxImageFileSize) {
+          imageFileInput.value = "";
+          setImageStatus("Choose an image smaller than 8 MB.", true);
+          return;
+        }
+
+        imageProcessing = true;
+        saveProjectButton.disabled = true;
+        setImageStatus("Optimizing local image…", false);
+        const reader = new FileReader();
+        const finishImageProcessing = (message, isError) => {
+          if (taskId !== imageTaskId) return;
+          imageProcessing = false;
+          saveProjectButton.disabled = false;
+          setImageStatus(message, isError);
+        };
+        reader.onerror = () => finishImageProcessing("The selected image could not be read.", true);
+        reader.onload = () => {
+          if (taskId !== imageTaskId) return;
+          const source = new Image();
+          source.onerror = () => finishImageProcessing("The selected file is not a readable image.", true);
+          source.onload = () => {
+            if (taskId !== imageTaskId) return;
+            if (source.naturalWidth > 12000 || source.naturalHeight > 12000 || source.naturalWidth * source.naturalHeight > 40000000) {
+              finishImageProcessing("The image dimensions are too large to optimize in this browser.", true);
+              return;
+            }
+            const scale = Math.min(1, 1600 / Math.max(source.naturalWidth, source.naturalHeight));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(source.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(source.naturalHeight * scale));
+            const context = canvas.getContext("2d");
+            if (!context) {
+              finishImageProcessing("This browser could not prepare the selected image.", true);
+              return;
+            }
+            let imageData;
+            try {
+              context.drawImage(source, 0, 0, canvas.width, canvas.height);
+              imageData = canvas.toDataURL("image/webp", 0.82);
+            } catch (error) {
+              console.error("Could not optimize the selected project image.", error);
+              finishImageProcessing("This browser could not optimize the selected image.", true);
+              return;
+            }
+            if (imageData.length > maxProjectImageDataLength) {
+              finishImageProcessing("The optimized image is still too large. Choose a smaller image.", true);
+              return;
+            }
+            imageDataInput.value = imageData;
+            removeImageButton.hidden = false;
+            finishImageProcessing("Local image optimized and ready. It will be included in the exported deployment file.", false);
+          };
+          source.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      projectForm.elements.image.addEventListener("input", () => {
+        if (!projectForm.elements.image.value.trim() || !imageDataInput.value) return;
+        cancelImageProcessing();
+        imageDataInput.value = "";
+        imageFileInput.value = "";
+        removeImageButton.hidden = true;
+        setImageStatus("Using the custom image URL; the saved local image was cleared.", false);
+      });
+      removeImageButton.addEventListener("click", () => {
+        cancelImageProcessing();
+        imageDataInput.value = "";
+        imageFileInput.value = "";
+        removeImageButton.hidden = true;
+        setImageStatus(
+          projectForm.elements.image.value.trim()
+            ? "Local image removed. The custom URL will be used."
+            : "Local image removed. The category visual will be used.",
+          false
+        );
+      });
 
       function editProject(index) {
+        cancelImageProcessing();
         const project = content.projects[index];
         projectForm.elements.index.value = String(index);
         projectForm.elements.title.value = project.title;
@@ -407,6 +526,13 @@
         projectForm.elements.link.value = project.link;
         projectForm.elements.visualType.value = project.visualType;
         projectForm.elements.image.value = project.image;
+        imageDataInput.value = project.imageData || "";
+        imageFileInput.value = "";
+        removeImageButton.hidden = !imageDataInput.value;
+        setImageStatus(
+          imageDataInput.value ? "An embedded local image is saved for this project." : "Images are embedded in the export, not uploaded here; they become public after redeployment.",
+          false
+        );
         document.getElementById("save-project").textContent = "Update project";
         document.getElementById("cancel-project").hidden = false;
         projectForm.elements.title.focus();
@@ -475,9 +601,14 @@
       projectForm.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!projectForm.reportValidity()) return;
+        if (imageProcessing) {
+          setStatus("Wait for the local image to finish optimizing before saving.", true);
+          return;
+        }
         const formData = new FormData(projectForm);
         const link = String(formData.get("link")).trim();
         const image = String(formData.get("image")).trim();
+        const imageData = imageDataInput.value;
         if (link) {
           if (!isAllowedLink(link)) {
             setStatus("Project links must use http://, https://, or mailto:.", true);
@@ -486,6 +617,14 @@
         }
         if (!isAllowedImage(image)) {
           setStatus("Custom preview images must use http:// or https://.", true);
+          return;
+        }
+        const index = projectForm.elements.index.value;
+        const replacedImageData = index === "" ? "" : content.projects[Number(index)].imageData || "";
+        const totalImageDataLength = content.projects.reduce((total, item) => total + (item.imageData || "").length, 0)
+          - replacedImageData.length + imageData.length;
+        if (totalImageDataLength > maxTotalImageDataLength) {
+          setStatus("Local images exceed the total storage limit. Remove an image or choose smaller files.", true);
           return;
         }
         const title = String(formData.get("title")).trim();
@@ -497,10 +636,10 @@
           link,
           visualType: String(formData.get("visualType")),
           image,
+          imageData,
           slug: slugify(title),
           year: ""
         };
-        const index = projectForm.elements.index.value;
         if (index === "") content.projects.push(project);
         else {
           project.year = content.projects[Number(index)].year || "";
