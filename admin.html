@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f2ee">
+  <title>Portfolio editor — Durvesh Patil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme:light; --paper:#f3f2ee; --ink:#111; --muted:#66645f; --line:rgba(17,17,17,.18); --red:#e64026; --surface:#fff; --surface-soft:#e9e7e1; --body-copy:#4e4c47; --notice-copy:#3e3c37; --field-copy:#4d4b46; --status-copy:#34332f; --danger:#a62918; --panel-bg:rgba(255,255,255,.48); --display:"Space Grotesk",sans-serif; --mono:"JetBrains Mono",monospace; }
+    :root[data-theme="dark"] { color-scheme:dark; --paper:#171715; --ink:#f3f2ee; --muted:#aaa69e; --line:rgba(243,242,238,.2); --surface:#222220; --surface-soft:#262522; --body-copy:#cfcdc6; --notice-copy:#d4d1c9; --field-copy:#cfcdc6; --status-copy:#cfcdc6; --danger:#f16a54; --panel-bg:rgba(255,255,255,.035); }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:300 14px/1.6 var(--mono); }
+    button,input,textarea { font:inherit; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    a { color:inherit; }
+    :focus-visible { outline:2px solid var(--red); outline-offset:3px; }
+    .wrap { width:min(100% - 2rem, 1100px); margin:auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.2rem 0; border-bottom:1px solid var(--line); }
+    .header-actions { display:flex; align-items:center; gap:.8rem; }
+    .brand { display:flex; align-items:center; gap:.75rem; font-size:.75rem; }
+    .monogram { display:grid; place-items:center; width:2.5rem; height:2.5rem; border-radius:50%; background:var(--ink); color:var(--paper); font:700 .85rem var(--display); }
+    .theme-toggle { display:grid; place-items:center; width:2.25rem; height:2.25rem; flex:0 0 2.25rem; padding:0; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--ink); cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+    .theme-toggle:hover { border-color:var(--red); background:var(--red); color:#fff; }
+    .theme-toggle span { font-size:1.05rem; line-height:1; }
+    .eyebrow { color:var(--muted); font-size:.66rem; letter-spacing:.05em; text-transform:uppercase; }
+    main { padding:clamp(2rem,6vw,5rem) 0 5rem; }
+    .intro { max-width:760px; margin-bottom:2rem; }
+    h1,h2,h3 { font-family:var(--display); letter-spacing:-.055em; }
+    h1 { margin:.6rem 0 1rem; font-size:clamp(2.7rem,7vw,5.5rem); line-height:.92; }
+    .intro p { max-width:640px; color:var(--body-copy); font-size:.75rem; line-height:1.8; }
+    .notice { margin:1.6rem 0 2.5rem; padding:1rem 1.2rem; border-left:3px solid var(--red); background:var(--surface-soft); color:var(--notice-copy); font-size:.68rem; line-height:1.8; }
+    .notice strong { color:var(--ink); }
+    .status { min-height:1.6rem; margin:.8rem 0 1.5rem; color:var(--status-copy); font-size:.68rem; }
+    .status[data-error="true"] { color:var(--danger); }
+    .editor-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+    .panel { padding:clamp(1rem,3vw,2rem); border:1px solid var(--line); background:var(--panel-bg); }
+    .panel-head { display:flex; align-items:start; justify-content:space-between; gap:1rem; margin-bottom:1.4rem; }
+    .panel h2 { margin:0; font-size:1.8rem; }
+    .panel-head p { margin:.25rem 0 0; color:var(--muted); font-size:.64rem; }
+    .field { display:block; margin-bottom:1rem; }
+    .field span { display:block; margin-bottom:.35rem; color:var(--field-copy); font-size:.63rem; }
+    .field input,.field textarea,.field select { width:100%; min-height:2.6rem; padding:.7rem .75rem; border:1px solid var(--line); border-radius:3px; background:var(--surface); color:var(--ink); font-size:.7rem; }
+    .field textarea { min-height:5rem; resize:vertical; }
+    .field input:focus,.field textarea:focus { border-color:var(--red); outline:none; }
+    .actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:2.5rem; padding:.6rem .9rem; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:var(--paper); font-size:.65rem; cursor:pointer; transition:.2s; }
+    .button[hidden] { display:none; }
+    .button:hover { border-color:var(--red); background:var(--red); }
+    .button.subtle { background:transparent; color:var(--ink); }
+    .button.subtle:hover { color:var(--paper); }
+    .button.danger { border-color:var(--danger); background:transparent; color:var(--danger); }
+    .button.danger:hover { background:var(--danger); color:white; }
+    .item-list { display:grid; gap:.6rem; margin-top:1.5rem; }
+    .item { display:flex; justify-content:space-between; align-items:center; gap:.8rem; padding:.85rem; border:1px solid var(--line); background:var(--surface); }
+    .item-copy { min-width:0; }
+    .item-copy strong { display:block; font-size:.72rem; font-weight:500; overflow-wrap:anywhere; }
+    .item-copy span { display:block; margin-top:.25rem; color:var(--muted); font-size:.6rem; line-height:1.6; overflow-wrap:anywhere; }
+    .item-actions { display:flex; flex-shrink:0; gap:.35rem; }
+    .item-actions .button { min-height:2rem; padding:.35rem .65rem; font-size:.6rem; }
+    .empty { color:var(--muted); font-size:.68rem; }
+    .bottom-actions { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--line); }
+    .bottom-actions p { max-width:620px; color:var(--muted); font-size:.62rem; }
+    @media(max-width:760px) {
+      .editor-grid { grid-template-columns:1fr; }
+      .panel-head { flex-direction:column; }
+      .bottom-actions { align-items:flex-start; flex-direction:column; }
+    }
+    @media(max-width:420px) {
+      .wrap { width:min(100% - 1.2rem, 1100px); }
+      .item { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><a class="monogram" href="index.html" aria-label="Return to portfolio">DP</a><span>PORTFOLIO EDITOR / LOCAL</span></div>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false" title="Switch to dark mode"><span data-theme-icon aria-hidden="true">☾</span></button>
+        <a class="eyebrow" href="index.html">← Back to portfolio</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="intro">
+        <p class="eyebrow">YOUR EDITING DESK · THIS BROWSER</p>
+        <h1>Keep the work<br>up to date.</h1>
+        <p>Update your about copy, profile links, projects, focus areas, and achievements. Saved edits appear on the portfolio in this browser.</p>
+      </div>
+      <aside class="notice"><strong>Local-only editor.</strong> Changes are stored in this browser for this website. They do not update the site for other visitors or other devices. The triple-click shortcut is hidden, not password-protected.</aside>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <section class="panel" style="margin-bottom:1.5rem" aria-labelledby="about-heading">
+        <div class="panel-head"><div><p class="eyebrow">00 / Hero section</p><h2 id="about-heading">About me</h2><p>Edit the main headline and intro on the portfolio home page.</p></div></div>
+        <form id="about-form">
+          <label class="field"><span>Intro label</span><input name="eyebrow" required maxlength="100"></label>
+          <label class="field"><span>Main headline</span><input name="headline" required maxlength="120"></label>
+          <label class="field"><span>About paragraph</span><textarea name="description" required maxlength="500"></textarea></label>
+          <button class="button" type="submit">Save about section</button>
+        </form>
+      </section>
+
+      <div class="editor-grid">
+        <section class="panel" aria-labelledby="projects-heading">
+          <div class="panel-head">
+            <div><p class="eyebrow">01 / Selected work</p><h2 id="projects-heading">Projects</h2><p>Add, edit, or remove portfolio projects.</p></div>
+            <button class="button subtle" type="button" id="new-project">+ New project</button>
+          </div>
+          <form id="project-form">
+            <input type="hidden" name="index">
+            <label class="field"><span>Project title</span><input name="title" required maxlength="100" placeholder="Project name"></label>
+            <label class="field"><span>Category</span><input name="category" required maxlength="60" placeholder="FINTECH / API"></label>
+            <label class="field"><span>Tech / metadata</span><input name="tags" required maxlength="120" placeholder="PYTHON · FASTAPI · SQL"></label>
+            <label class="field"><span>Short description</span><textarea name="description" required maxlength="300" placeholder="What does it do?"></textarea></label>
+            <label class="field"><span>Project or repository URL (optional)</span><input name="link" maxlength="300" placeholder="https://github.com/you/project"></label>
+            <label class="field"><span>Preview illustration</span><select name="visual" required>
+              <option value="ledger">Financial ledger / transactions</option>
+              <option value="assistant">AI assistant / chat</option>
+              <option value="analytics">Analytics / dashboard</option>
+              <option value="robotics">Robotics / chassis drawing</option>
+              <option value="model">Machine learning / model plot</option>
+              <option value="cloud">Cloud / architecture flow</option>
+            </select></label>
+            <div class="actions"><button class="button" type="submit" id="save-project">Save project</button><button class="button subtle" type="button" id="cancel-project" hidden>Cancel edit</button></div>
+          </form>
+          <div class="item-list" id="projects-list" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="achievements-heading">
+          <div class="panel-head">
+            <div><p class="eyebrow">02 / Credentials & community</p><h2 id="achievements-heading">Achievements</h2><p>Add events, awards, courses, and credentials.</p></div>
+            <button class="button subtle" type="button" id="new-achievement">+ New entry</button>
+          </div>
+          <form id="achievement-form">
+            <input type="hidden" name="index">
+            <label class="field"><span>Achievement or event</span><input name="title" required maxlength="100" placeholder="Event or credential"></label>
+            <label class="field"><span>Role / details</span><textarea name="detail" required maxlength="240" placeholder="Your role, result, or details"></textarea></label>
+            <div class="actions"><button class="button" type="submit" id="save-achievement">Save entry</button><button class="button subtle" type="button" id="cancel-achievement" hidden>Cancel edit</button></div>
+          </form>
+          <div class="item-list" id="achievements-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="editor-grid" style="margin-top:1.5rem">
+        <section class="panel" aria-labelledby="focus-heading-admin">
+          <div class="panel-head"><div><p class="eyebrow">03 / What I build</p><h2 id="focus-heading-admin">Focus cards</h2><p>Edit the capability cards and their skill lists.</p></div><button class="button subtle" type="button" id="new-focus">+ New card</button></div>
+          <form id="focus-intro-form">
+            <p class="eyebrow">SECTION INTRO</p>
+            <label class="field"><span>Section label</span><input name="eyebrow" required maxlength="100"></label>
+            <label class="field"><span>Section headline</span><input name="headline" required maxlength="100"></label>
+            <label class="field"><span>Section description</span><textarea name="description" required maxlength="300"></textarea></label>
+            <button class="button subtle" type="submit">Save section intro</button>
+          </form>
+          <hr style="border:0;border-top:1px solid var(--line);margin:1.5rem 0">
+          <form id="focus-form">
+            <input type="hidden" name="index">
+            <label class="field"><span>Category label</span><input name="category" required maxlength="60" placeholder="BACKEND SYSTEMS"></label>
+            <label class="field"><span>Card title</span><input name="title" required maxlength="100" placeholder="Backend & REST APIs"></label>
+            <label class="field"><span>Description</span><textarea name="description" required maxlength="300"></textarea></label>
+            <label class="field"><span>Skills (one per line or comma-separated, up to 6)</span><textarea name="skills" required maxlength="240" placeholder="FastAPI&#10;Core Java&#10;Spring Boot"></textarea></label>
+            <div class="actions"><button class="button" type="submit" id="save-focus">Save focus card</button><button class="button subtle" type="button" id="cancel-focus" hidden>Cancel edit</button></div>
+          </form>
+          <div class="item-list" id="focus-list-admin" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="profiles-heading">
+          <div class="panel-head"><div><p class="eyebrow">04 / Find me elsewhere</p><h2 id="profiles-heading">Profile links</h2><p>Manage GitHub, LinkedIn, LeetCode, personal sites, and more.</p></div><button class="button subtle" type="button" id="new-profile">+ New link</button></div>
+          <form id="profile-form">
+            <input type="hidden" name="index">
+            <label class="field"><span>Link label</span><input name="label" required maxlength="50" placeholder="LeetCode"></label>
+            <label class="field"><span>Profile URL</span><input name="url" required maxlength="300" placeholder="https://leetcode.com/your-name"></label>
+            <div class="actions"><button class="button" type="submit" id="save-profile">Save profile link</button><button class="button subtle" type="button" id="cancel-profile" hidden>Cancel edit</button></div>
+          </form>
+          <div class="item-list" id="profiles-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div class="bottom-actions">
+        <p>Want to undo your local changes? Restore the starter content for this browser. This resets the about text, links, projects, focus section, focus cards, and achievements.</p>
+        <button class="button danger" type="button" id="reset-content">Restore starter content</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="portfolio-content.js"></script>
+  <script>
+    (() => {
+      const status = document.getElementById("status");
+      const aboutForm = document.getElementById("about-form");
+      const focusIntroForm = document.getElementById("focus-intro-form");
+      const projectForm = document.getElementById("project-form");
+      const achievementForm = document.getElementById("achievement-form");
+      const focusForm = document.getElementById("focus-form");
+      const profileForm = document.getElementById("profile-form");
+      const projectList = document.getElementById("projects-list");
+      const achievementList = document.getElementById("achievements-list");
+      const focusList = document.getElementById("focus-list-admin");
+      const profileList = document.getElementById("profiles-list");
+      let content;
+
+      const setStatus = (message, isError) => {
+        status.textContent = message;
+        status.dataset.error = String(Boolean(isError));
+      };
+
+      try {
+        content = window.PortfolioContent.read();
+      } catch (error) {
+        console.error("Could not read local portfolio edits.", error);
+        content = JSON.parse(JSON.stringify(window.PortfolioContent.defaults));
+        setStatus("Saved data could not be read. Restore starter content before editing.", true);
+      }
+
+      const saveContent = (successMessage) => {
+        try {
+          window.PortfolioContent.write(content);
+          setStatus(successMessage, false);
+          renderLists();
+        } catch (error) {
+          console.error("Could not save local portfolio edits.", error);
+          setStatus("Could not save changes in this browser. Check storage permissions and try again.", true);
+        }
+      };
+
+      const syncAboutForm = () => {
+        aboutForm.elements.eyebrow.value = content.about.eyebrow;
+        aboutForm.elements.headline.value = content.about.headline;
+        aboutForm.elements.description.value = content.about.description;
+      };
+      const syncFocusIntroForm = () => {
+        focusIntroForm.elements.eyebrow.value = content.focusIntro.eyebrow;
+        focusIntroForm.elements.headline.value = content.focusIntro.headline;
+        focusIntroForm.elements.description.value = content.focusIntro.description;
+      };
+
+      const createItem = (title, detail, index, onEdit, onDelete) => {
+        const row = document.createElement("div");
+        row.className = "item";
+        const copy = document.createElement("div");
+        copy.className = "item-copy";
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const description = document.createElement("span");
+        description.textContent = detail;
+        copy.append(heading, description);
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        const edit = document.createElement("button");
+        edit.className = "button subtle";
+        edit.type = "button";
+        edit.textContent = "Edit";
+        edit.setAttribute("aria-label", "Edit " + title);
+        edit.addEventListener("click", () => onEdit(index));
+        const remove = document.createElement("button");
+        remove.className = "button danger";
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.setAttribute("aria-label", "Delete " + title);
+        remove.addEventListener("click", () => onDelete(index));
+        actions.append(edit, remove);
+        row.append(copy, actions);
+        return row;
+      };
+
+      const renderLists = () => {
+        projectList.replaceChildren();
+        achievementList.replaceChildren();
+        focusList.replaceChildren();
+        profileList.replaceChildren();
+        if (!content.projects.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No projects yet. Add one above.";
+          projectList.appendChild(empty);
+        }
+        content.projects.forEach((project, index) => {
+          projectList.appendChild(createItem(
+            project.title,
+            project.category + " · " + project.visual + " · " + project.description,
+            index,
+            editProject,
+            (itemIndex) => {
+              if (!window.confirm("Delete this project from this browser?")) return;
+              content.projects.splice(itemIndex, 1);
+              saveContent("Project deleted from this browser.");
+            }
+          ));
+        });
+        if (!content.achievements.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No entries yet. Add one above.";
+          achievementList.appendChild(empty);
+        }
+        content.achievements.forEach((achievement, index) => {
+          achievementList.appendChild(createItem(
+            achievement.title,
+            achievement.detail,
+            index,
+            editAchievement,
+            (itemIndex) => {
+              if (!window.confirm("Delete this achievement from this browser?")) return;
+              content.achievements.splice(itemIndex, 1);
+              saveContent("Achievement deleted from this browser.");
+            }
+          ));
+        });
+        if (!content.focusAreas.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No focus cards yet. Add one above.";
+          focusList.appendChild(empty);
+        }
+        content.focusAreas.forEach((area, index) => {
+          focusList.appendChild(createItem(
+            area.title,
+            area.category + " · " + area.skills.join(", "),
+            index,
+            editFocusArea,
+            (itemIndex) => {
+              if (!window.confirm("Delete this focus card from this browser?")) return;
+              content.focusAreas.splice(itemIndex, 1);
+              saveContent("Focus card deleted from this browser.");
+            }
+          ));
+        });
+        if (!content.profileLinks.length) {
+          const empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No profile links yet. Add one above.";
+          profileList.appendChild(empty);
+        }
+        content.profileLinks.forEach((profile, index) => {
+          profileList.appendChild(createItem(
+            profile.label,
+            profile.url,
+            index,
+            editProfile,
+            (itemIndex) => {
+              if (!window.confirm("Delete this profile link from this browser?")) return;
+              content.profileLinks.splice(itemIndex, 1);
+              saveContent("Profile link deleted from this browser.");
+            }
+          ));
+        });
+      };
+
+      const clearProjectForm = () => {
+        projectForm.reset();
+        projectForm.elements.index.value = "";
+        document.getElementById("save-project").textContent = "Save project";
+        document.getElementById("cancel-project").hidden = true;
+      };
+      const clearAchievementForm = () => {
+        achievementForm.reset();
+        achievementForm.elements.index.value = "";
+        document.getElementById("save-achievement").textContent = "Save entry";
+        document.getElementById("cancel-achievement").hidden = true;
+      };
+      const clearFocusForm = () => {
+        focusForm.reset();
+        focusForm.elements.index.value = "";
+        document.getElementById("save-focus").textContent = "Save focus card";
+        document.getElementById("cancel-focus").hidden = true;
+      };
+      const clearProfileForm = () => {
+        profileForm.reset();
+        profileForm.elements.index.value = "";
+        document.getElementById("save-profile").textContent = "Save profile link";
+        document.getElementById("cancel-profile").hidden = true;
+      };
+
+      const isAllowedLink = (value) => {
+        try {
+          return ["http:", "https:", "mailto:"].includes(new URL(value).protocol);
+        } catch (error) {
+          return false;
+        }
+      };
+
+      function editProject(index) {
+        const project = content.projects[index];
+        projectForm.elements.index.value = String(index);
+        projectForm.elements.title.value = project.title;
+        projectForm.elements.category.value = project.category;
+        projectForm.elements.tags.value = project.tags;
+        projectForm.elements.description.value = project.description;
+        projectForm.elements.link.value = project.link;
+        projectForm.elements.visual.value = project.visual;
+        document.getElementById("save-project").textContent = "Update project";
+        document.getElementById("cancel-project").hidden = false;
+        projectForm.elements.title.focus();
+        projectForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function editAchievement(index) {
+        const achievement = content.achievements[index];
+        achievementForm.elements.index.value = String(index);
+        achievementForm.elements.title.value = achievement.title;
+        achievementForm.elements.detail.value = achievement.detail;
+        document.getElementById("save-achievement").textContent = "Update entry";
+        document.getElementById("cancel-achievement").hidden = false;
+        achievementForm.elements.title.focus();
+        achievementForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function editFocusArea(index) {
+        const area = content.focusAreas[index];
+        focusForm.elements.index.value = String(index);
+        focusForm.elements.category.value = area.category;
+        focusForm.elements.title.value = area.title;
+        focusForm.elements.description.value = area.description;
+        focusForm.elements.skills.value = area.skills.join("\n");
+        document.getElementById("save-focus").textContent = "Update focus card";
+        document.getElementById("cancel-focus").hidden = false;
+        focusForm.elements.title.focus();
+        focusForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function editProfile(index) {
+        const profile = content.profileLinks[index];
+        profileForm.elements.index.value = String(index);
+        profileForm.elements.label.value = profile.label;
+        profileForm.elements.url.value = profile.url;
+        document.getElementById("save-profile").textContent = "Update profile link";
+        document.getElementById("cancel-profile").hidden = false;
+        profileForm.elements.label.focus();
+        profileForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      aboutForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!aboutForm.reportValidity()) return;
+        const formData = new FormData(aboutForm);
+        content.about = {
+          eyebrow: String(formData.get("eyebrow")).trim(),
+          headline: String(formData.get("headline")).trim(),
+          description: String(formData.get("description")).trim()
+        };
+        saveContent("About section saved in this browser.");
+      });
+
+      focusIntroForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!focusIntroForm.reportValidity()) return;
+        const formData = new FormData(focusIntroForm);
+        content.focusIntro = {
+          eyebrow: String(formData.get("eyebrow")).trim(),
+          headline: String(formData.get("headline")).trim(),
+          description: String(formData.get("description")).trim()
+        };
+        saveContent("Focus section intro saved in this browser.");
+      });
+
+      projectForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!projectForm.reportValidity()) return;
+        const formData = new FormData(projectForm);
+        const link = String(formData.get("link")).trim();
+        if (link) {
+          if (!isAllowedLink(link)) {
+            setStatus("Project links must use http://, https://, or mailto:.", true);
+            return;
+          }
+        }
+        const project = {
+          title: String(formData.get("title")).trim(),
+          category: String(formData.get("category")).trim(),
+          tags: String(formData.get("tags")).trim(),
+          description: String(formData.get("description")).trim(),
+          link,
+          visual: String(formData.get("visual"))
+        };
+        const index = projectForm.elements.index.value;
+        if (index === "") content.projects.push(project);
+        else content.projects[Number(index)] = project;
+        saveContent("Project saved in this browser.");
+        clearProjectForm();
+      });
+
+      achievementForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!achievementForm.reportValidity()) return;
+        const formData = new FormData(achievementForm);
+        const achievement = {
+          title: String(formData.get("title")).trim(),
+          detail: String(formData.get("detail")).trim()
+        };
+        const index = achievementForm.elements.index.value;
+        if (index === "") content.achievements.push(achievement);
+        else content.achievements[Number(index)] = achievement;
+        saveContent("Achievement saved in this browser.");
+        clearAchievementForm();
+      });
+
+      focusForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!focusForm.reportValidity()) return;
+        const formData = new FormData(focusForm);
+        const skills = String(formData.get("skills")).split(/[\n,]+/).map((skill) => skill.trim()).filter(Boolean);
+        if (!skills.length || skills.length > 6) {
+          setStatus("Add between 1 and 6 skills to a focus card.", true);
+          return;
+        }
+        const area = {
+          category: String(formData.get("category")).trim(),
+          title: String(formData.get("title")).trim(),
+          description: String(formData.get("description")).trim(),
+          skills
+        };
+        const index = focusForm.elements.index.value;
+        if (index === "") content.focusAreas.push(area);
+        else content.focusAreas[Number(index)] = area;
+        saveContent("Focus card saved in this browser.");
+        clearFocusForm();
+      });
+
+      profileForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!profileForm.reportValidity()) return;
+        const formData = new FormData(profileForm);
+        const url = String(formData.get("url")).trim();
+        if (!isAllowedLink(url)) {
+          setStatus("Use a full http://, https://, or mailto: profile URL.", true);
+          return;
+        }
+        const profile = {
+          label: String(formData.get("label")).trim(),
+          url
+        };
+        const index = profileForm.elements.index.value;
+        if (index === "") content.profileLinks.push(profile);
+        else content.profileLinks[Number(index)] = profile;
+        saveContent("Profile link saved in this browser.");
+        clearProfileForm();
+      });
+
+      document.getElementById("new-project").addEventListener("click", () => {
+        clearProjectForm();
+        projectForm.elements.title.focus();
+      });
+      document.getElementById("new-achievement").addEventListener("click", () => {
+        clearAchievementForm();
+        achievementForm.elements.title.focus();
+      });
+      document.getElementById("new-focus").addEventListener("click", () => {
+        clearFocusForm();
+        focusForm.elements.title.focus();
+      });
+      document.getElementById("new-profile").addEventListener("click", () => {
+        clearProfileForm();
+        profileForm.elements.label.focus();
+      });
+      document.getElementById("cancel-project").addEventListener("click", clearProjectForm);
+      document.getElementById("cancel-achievement").addEventListener("click", clearAchievementForm);
+      document.getElementById("cancel-focus").addEventListener("click", clearFocusForm);
+      document.getElementById("cancel-profile").addEventListener("click", clearProfileForm);
+      document.getElementById("reset-content").addEventListener("click", () => {
+        if (!window.confirm("Restore the original about text, links, projects, focus cards, and achievements for this browser?")) return;
+        try {
+          window.PortfolioContent.reset();
+          content = JSON.parse(JSON.stringify(window.PortfolioContent.defaults));
+          syncAboutForm();
+          syncFocusIntroForm();
+          clearProjectForm();
+          clearAchievementForm();
+          clearFocusForm();
+          clearProfileForm();
+          renderLists();
+          setStatus("Starter content restored in this browser.", false);
+        } catch (error) {
+          console.error("Could not restore local portfolio content.", error);
+          setStatus("Could not restore content in this browser.", true);
+        }
+      });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key !== window.PortfolioContent.storageKey && event.key !== null) return;
+        try {
+          content = window.PortfolioContent.read();
+          syncAboutForm();
+          syncFocusIntroForm();
+          renderLists();
+          setStatus("Updated from another portfolio tab.", false);
+        } catch (error) {
+          console.error("Could not refresh local portfolio data.", error);
+          setStatus("Could not refresh saved data from another tab.", true);
+        }
+      });
+
+      syncAboutForm();
+      syncFocusIntroForm();
+      renderLists();
+    })();
+  </script>
+</body>
+</html>
