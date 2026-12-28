@@ -136,8 +136,12 @@
       { title: "Techfiesta", detail: "Fintech Hackathon · AI Cash-Flow Copilot" },
       { title: "PromptWars Virtual", detail: "Google for Developers" },
       { title: "SWAYAM–NPTEL", detail: "Intelligent Control of Robotic Systems · Quantum Computation · German I" }
-    ]
+    ],
+    credentialProofText: "View LinkedIn for credential details and verification."
   };
+  defaults.credentialProofText = typeof defaults.credentialProofText === "string"
+    ? defaults.credentialProofText
+    : "View LinkedIn for credential details and verification.";
 
   const clone = (value) => JSON.parse(JSON.stringify(value));
   const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -180,7 +184,10 @@
     Array.isArray(content.achievements) &&
     content.achievements.every((item) =>
       item && typeof item.title === "string" && typeof item.detail === "string"
-    );
+    ) &&
+    typeof content.credentialProofText === "string" &&
+    content.credentialProofText.length <= 180 &&
+    content.credentialProofText.trim().length > 0;
 
   const migrate = (saved) => {
     if (!isObject(saved) || !Array.isArray(saved.projects) || !Array.isArray(saved.achievements)) {

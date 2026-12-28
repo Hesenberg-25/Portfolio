@@ -148,6 +148,10 @@
             <label class="field"><span>Role / details</span><textarea name="detail" required maxlength="240" placeholder="Your role, result, or details"></textarea></label>
             <div class="actions"><button class="button" type="submit" id="save-achievement">Save entry</button><button class="button subtle" type="button" id="cancel-achievement" hidden>Cancel edit</button></div>
           </form>
+          <form id="credential-proof-form" style="margin-top:1.5rem">
+            <label class="field"><span>LinkedIn proof link sentence</span><input name="text" required maxlength="180" placeholder="View LinkedIn for credential details and verification."><small class="field-help">This sentence links to your LinkedIn URL in Profile links.</small></label>
+            <button class="button subtle" type="submit">Save link sentence</button>
+          </form>
           <div class="item-list" id="achievements-list" aria-live="polite"></div>
         </section>
       </div>
@@ -205,6 +209,7 @@
       const focusIntroForm = document.getElementById("focus-intro-form");
       const projectForm = document.getElementById("project-form");
       const achievementForm = document.getElementById("achievement-form");
+      const credentialProofForm = document.getElementById("credential-proof-form");
       const focusForm = document.getElementById("focus-form");
       const profileForm = document.getElementById("profile-form");
       const projectList = document.getElementById("projects-list");
@@ -265,6 +270,9 @@
         focusIntroForm.elements.eyebrow.value = content.focusIntro.eyebrow;
         focusIntroForm.elements.headline.value = content.focusIntro.headline;
         focusIntroForm.elements.description.value = content.focusIntro.description;
+      };
+      const syncCredentialProofForm = () => {
+        credentialProofForm.elements.text.value = content.credentialProofText;
       };
 
       const createItem = (title, detail, index, onEdit, onDelete) => {
@@ -598,6 +606,18 @@
         saveContent("Focus section intro saved in this browser.");
       });
 
+      credentialProofForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!credentialProofForm.reportValidity()) return;
+        const text = credentialProofForm.elements.text.value.trim();
+        if (!text) {
+          setStatus("Enter a LinkedIn proof link sentence.", true);
+          return;
+        }
+        content.credentialProofText = text;
+        saveContent("LinkedIn proof link sentence saved in this browser.");
+      });
+
       projectForm.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!projectForm.reportValidity()) return;
@@ -754,6 +774,7 @@
           content = JSON.parse(JSON.stringify(window.PortfolioContent.defaults));
           syncAboutForm();
           syncFocusIntroForm();
+          syncCredentialProofForm();
           clearProjectForm();
           clearAchievementForm();
           clearFocusForm();
@@ -772,6 +793,7 @@
           content = window.PortfolioContent.read();
           syncAboutForm();
           syncFocusIntroForm();
+          syncCredentialProofForm();
           renderLists();
           setStatus("Updated from another portfolio tab.", false);
         } catch (error) {
@@ -782,6 +804,7 @@
 
       syncAboutForm();
       syncFocusIntroForm();
+      syncCredentialProofForm();
       renderLists();
     })();
   </script>

@@ -1,8 +1,8 @@
 window.PORTFOLIO_DEPLOYED_CONTENT = {
   "about": {
-    "eyebrow": "ECE sophomore undergraduate · PICT Pune",
-    "headline": "Backend systems that turn data, ML, and LLMs into scalable products.",
-    "description": "I'm Durvesh Patil, an ECE undergraduate at PICT building reliable APIs, SQL pipelines, and ML/LLM-powered fintech tools—backed by strong fundamentals in DSA. Engineered for clarity, speed, and real-world impact."
+    "eyebrow": "Electronic and Computer Engg Sophomore · PICT Pune",
+    "headline": "Backend systems that turn Data, ML, and LLMs into scalable products.",
+    "description": "I'm Durvesh Patil, an ECE undergraduate at PICT building reliable APIs, SQL pipelines, and ML/LLM powered fintech tools backed by strong fundamentals in DSA. Engineered for clarity, speed, and real-world impact."
   },
   "focusIntro": {
     "eyebrow": "03 — Core focus & capabilities",
@@ -52,7 +52,7 @@ window.PORTFOLIO_DEPLOYED_CONTENT = {
       "tags": [
         "TECHFIESTA FT-05",
         "FASTAPI",
-        "FIRESTORE"
+        "SupaBase"
       ],
       "description": "Personal financial health, forecasting, and natural-language queries, built for Techfiesta.",
       "link": "",
@@ -101,9 +101,9 @@ window.PORTFOLIO_DEPLOYED_CONTENT = {
       "title": "Tea Spill it",
       "category": "Real time chat application",
       "tags": [
-        "Redis springboot"
+        "FastAPI · WebSockets · PostGre"
       ],
-      "description": "this is a real time chatting software just like whastapp",
+      "description": "Tea Spill It is a realtime, room-based web chat application built with FastAPI, WebSockets, PostgreSQL, and Next.js, featuring JWT authentication and persistent message history.",
       "link": "",
       "visual": "model",
       "visualType": "backend",

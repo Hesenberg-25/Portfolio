@@ -2,7 +2,7 @@
 
 ## Local portfolio editor
 
-Open the portfolio and triple-click **Scroll to explore** to open the editor in a new tab. The editor can update the hero/about copy, profile links, projects and their preview styles, the focus section introduction and cards, and achievements. Changes are saved in this browser and appear in the portfolio when it is opened from the same site in the same browser.
+Open the portfolio and triple-click **Scroll to explore** to open the editor in a new tab. The editor can update the hero/about copy, profile links, projects and their preview styles, the focus section introduction and cards, achievements, and the LinkedIn proof-link sentence below the credentials list. That sentence links to the LinkedIn URL configured under Profile links. Changes are saved in this browser and appear in the portfolio when it is opened from the same site in the same browser.
 
 Use the moon/sun button in the navigation or editor header to switch between light and dark themes. Your theme choice is saved in this browser and shared by both pages.
 

@@ -306,6 +306,9 @@
     .credential-row { display: grid; grid-template-columns: 5rem 1fr 1fr; gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
     .credential-row strong { font: 500 .9rem var(--mono); }
     .credential-row span { color: var(--copy-muted); font-size: .67rem; line-height: 1.65; }
+    .credential-proof { display: flex; justify-content: flex-end; margin: 1rem 0 0; }
+    .credential-proof a { display: inline-flex; align-items: center; gap: .55rem; color: var(--copy-muted); font-size: .66rem; transition: color .2s; }
+    .credential-proof a:hover { color: var(--red); }
     .collab-head { margin: 5rem 0 1.4rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
     .collab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
     .collab-card { min-height: 180px; padding: 1.4rem; background: var(--soft); }
@@ -593,6 +596,7 @@
         <div class="credential-row"><span class="eyebrow">03</span><strong>PromptWars Virtual</strong><span>Google for Developers</span></div>
         <div class="credential-row"><span class="eyebrow">04</span><strong>SWAYAM–NPTEL</strong><span>Intelligent Control of Robotic Systems · Quantum Computation · German I</span></div>
       </div>
+      <p class="credential-proof reveal" id="credential-proof"><a href="https://www.linkedin.com/in/durvesh-patil-h5385dsp/" target="_blank" rel="noopener noreferrer"><span id="credential-proof-text">View LinkedIn for credential details and verification.</span><span aria-hidden="true">↗</span></a></p>
       <div class="collab-head reveal"><h3 class="display" style="font-size:clamp(1.7rem,3vw,2.7rem);letter-spacing:-.06em;margin:0">Good work is a team sport.</h3><span class="eyebrow">HOW I LIKE TO COLLABORATE</span></div>
       <div class="collab-grid reveal">
         <article class="collab-card"><span class="eyebrow">01 / CLARITY</span><h3>Make the problem legible.</h3><p>Agree on what success looks like before reaching for a clever solution.</p></article>
@@ -978,7 +982,7 @@
         });
       };
 
-      const renderAchievements = (achievements) => {
+      const renderAchievements = (achievements, proofText, profileLinks) => {
         const container = document.getElementById("achievement-list");
         container.replaceChildren();
         achievements.forEach((achievement, index) => {
@@ -994,6 +998,10 @@
           row.append(number, title, detail);
           container.appendChild(row);
         });
+        const linkedin = profileLinks.find((profile) => profile.label.toLowerCase().includes("linkedin"));
+        const proofLink = document.querySelector("#credential-proof a");
+        proofLink.href = projectHref(linkedin ? linkedin.url : "https://www.linkedin.com/in/durvesh-patil-h5385dsp/");
+        document.getElementById("credential-proof-text").textContent = proofText;
       };
 
       const renderSavedContent = () => {
@@ -1003,7 +1011,7 @@
         renderProfileLinks(content.profileLinks);
         renderProjects(content.projects);
         renderFocusAreas(content.focusAreas);
-        renderAchievements(content.achievements);
+        renderAchievements(content.achievements, content.credentialProofText, content.profileLinks);
       };
 
       try {
