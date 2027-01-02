@@ -139,6 +139,13 @@
     ],
     credentialProofText: "View LinkedIn for credential details and verification."
   };
+  const isAllowedLink = (value) => {
+    try {
+      return ["http:", "https:", "mailto:"].includes(new URL(value, window.location.href).protocol);
+    } catch (error) {
+      return false;
+    }
+  };
   defaults.credentialProofText = typeof defaults.credentialProofText === "string"
     ? defaults.credentialProofText
     : "View LinkedIn for credential details and verification.";
@@ -171,6 +178,11 @@
     content.projects.every((item) =>
       item && ["title", "category", "description", "link", "image", "imageData", "slug", "year"].every((key) => typeof item[key] === "string") &&
       Array.isArray(item.tags) && item.tags.every((tag) => typeof tag === "string") &&
+      Array.isArray(item.links) && item.links.every((link) =>
+        link && typeof link.label === "string" && link.label.trim().length > 0 &&
+        typeof link.url === "string" && isAllowedLink(link.url)
+      ) &&
+      typeof item.inProgress === "boolean" &&
       visualTypes.includes(item.visualType) && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) &&
       isImageUrl(item.image) && isImageData(item.imageData)
     ) &&
@@ -205,6 +217,17 @@
     const projects = saved.projects.map((project, index) => {
       if (!isObject(project)) throw new Error("Saved project data has an unexpected format.");
       const { visual: legacyVisual, ...savedProject } = project;
+      if (project.links !== undefined && !Array.isArray(project.links)) {
+        throw new Error("Saved project links have an unexpected format.");
+      }
+      if (project.inProgress !== undefined && typeof project.inProgress !== "boolean") {
+        throw new Error("Saved project status has an unexpected format.");
+      }
+      const links = Array.isArray(project.links)
+        ? project.links
+        : typeof project.link === "string" && project.link.trim()
+          ? [{ label: "View project", url: project.link }]
+          : [];
       const tags = Array.isArray(project.tags)
         ? project.tags
         : typeof project.tags === "string"
@@ -214,6 +237,9 @@
         ...clone(defaults.projects[index % defaults.projects.length]),
         ...savedProject,
         tags,
+        links,
+        link: links[0] ? links[0].url : "",
+        inProgress: project.inProgress === true,
         visualType: visualTypes.includes(project.visualType)
           ? project.visualType
           : legacyVisualTypes[legacyVisual] || "auto",
@@ -242,6 +268,7 @@
     storageKey,
     defaults,
     visualTypes,
+    readDefaults() { return migrate(defaults); },
     read() {
       const saved = localStorage.getItem(storageKey);
       if (saved === null) return migrate(defaults);

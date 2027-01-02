@@ -48,6 +48,12 @@
     .field input[type="file"] { padding:.45rem; }
     .field-help { display:block; margin-top:.35rem; color:var(--muted); font-size:.58rem; }
     .field-help[data-error="true"] { color:var(--danger); }
+    .project-link-inputs { display:grid; gap:.55rem; }
+    .project-link-input-row { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) auto; align-items:center; gap:.5rem; }
+    .project-link-input-row input { min-width:0; }
+    .project-link-remove { min-height:2.6rem; padding:.45rem .65rem; }
+    .project-progress-option { display:flex; align-items:center; gap:.65rem; margin-bottom:1.2rem; color:var(--field-copy); font-size:.68rem; cursor:pointer; }
+    .project-progress-option input { width:1rem; height:1rem; accent-color:var(--red); }
     .actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
     .button { display:inline-flex; align-items:center; justify-content:center; min-height:2.5rem; padding:.6rem .9rem; border:1px solid var(--ink); border-radius:999px; background:var(--ink); color:var(--paper); font-size:.65rem; cursor:pointer; transition:.2s; }
     .button[hidden] { display:none; }
@@ -118,7 +124,13 @@
             <label class="field"><span>Category</span><input name="category" required maxlength="60" placeholder="FINTECH / API"></label>
             <label class="field"><span>Tech tags (comma-separated)</span><input name="tags" required maxlength="240" placeholder="Python, FastAPI, SQL"></label>
             <label class="field"><span>Short description</span><textarea name="description" required maxlength="300" placeholder="What does it do?"></textarea></label>
-            <label class="field"><span>Project or repository URL (optional)</span><input name="link" maxlength="300" placeholder="https://github.com/you/project"></label>
+            <div class="field">
+              <span>Project links (add as many as needed)</span>
+              <div class="project-link-inputs" id="project-links-inputs"></div>
+              <button class="button subtle" type="button" id="add-project-link" style="margin-top:.55rem">+ Add link</button>
+              <small class="field-help">For example, add both a GitHub repository and a live website.</small>
+            </div>
+            <label class="project-progress-option"><input name="inProgress" type="checkbox"><span>This project is in progress</span></label>
             <label class="field"><span>Visual template</span><select name="visualType" required>
               <option value="auto">Auto (by category)</option>
               <option value="fintech">Fintech</option>
@@ -221,6 +233,8 @@
       const imageStatus = document.getElementById("project-image-status");
       const removeImageButton = document.getElementById("remove-project-image");
       const saveProjectButton = document.getElementById("save-project");
+      const projectLinksInput = document.getElementById("project-links-inputs");
+      const addProjectLinkButton = document.getElementById("add-project-link");
       const maxImageFileSize = 8 * 1024 * 1024;
       const maxProjectImageDataLength = 1200000;
       const maxTotalImageDataLength = 2500000;
@@ -274,6 +288,43 @@
       const syncCredentialProofForm = () => {
         credentialProofForm.elements.text.value = content.credentialProofText;
       };
+      const createProjectLinkRow = (link) => {
+        const row = document.createElement("div");
+        row.className = "project-link-input-row";
+        const label = document.createElement("input");
+        label.name = "projectLinkLabel";
+        label.maxLength = 50;
+        label.placeholder = "GitHub";
+        label.setAttribute("aria-label", "Project link label");
+        label.value = link ? link.label : "";
+        const url = document.createElement("input");
+        url.name = "projectLinkUrl";
+        url.type = "text";
+        url.inputMode = "url";
+        url.maxLength = 500;
+        url.placeholder = "https://github.com/you/project";
+        url.setAttribute("aria-label", "Project link URL");
+        url.value = link ? link.url : "";
+        const remove = document.createElement("button");
+        remove.className = "button subtle project-link-remove";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", "Remove project link");
+        remove.addEventListener("click", () => row.remove());
+        row.append(label, url, remove);
+        projectLinksInput.appendChild(row);
+      };
+      const readProjectLinks = () => {
+        const links = [];
+        for (const row of projectLinksInput.querySelectorAll(".project-link-input-row")) {
+          const label = row.querySelector('[name="projectLinkLabel"]').value.trim();
+          const url = row.querySelector('[name="projectLinkUrl"]').value.trim();
+          if (!label && !url) continue;
+          if (!label || !url || !isAllowedLink(url)) return null;
+          links.push({ label, url });
+        }
+        return links;
+      };
 
       const createItem = (title, detail, index, onEdit, onDelete) => {
         const row = document.createElement("div");
@@ -318,7 +369,10 @@
         content.projects.forEach((project, index) => {
           projectList.appendChild(createItem(
             project.title,
-            project.category + " · " + project.visualType + " · " + project.description,
+            project.category + " · " + project.visualType +
+              (project.inProgress ? " · IN PROGRESS" : "") +
+              (project.links.length ? " · " + project.links.length + " link(s)" : "") +
+              " · " + project.description,
             index,
             editProject,
             (itemIndex) => {
@@ -390,6 +444,8 @@
       const clearProjectForm = () => {
         cancelImageProcessing();
         projectForm.reset();
+        projectLinksInput.replaceChildren();
+        createProjectLinkRow();
         imageDataInput.value = "";
         imageStatus.dataset.error = "false";
         imageStatus.textContent = "Images are embedded in the export, not uploaded here; they become public after redeployment.";
@@ -531,7 +587,9 @@
         projectForm.elements.category.value = project.category;
         projectForm.elements.tags.value = project.tags.join(", ");
         projectForm.elements.description.value = project.description;
-        projectForm.elements.link.value = project.link;
+        projectForm.elements.inProgress.checked = project.inProgress;
+        projectLinksInput.replaceChildren();
+        (project.links.length ? project.links : [{}]).forEach(createProjectLinkRow);
         projectForm.elements.visualType.value = project.visualType;
         projectForm.elements.image.value = project.image;
         imageDataInput.value = project.imageData || "";
@@ -626,14 +684,12 @@
           return;
         }
         const formData = new FormData(projectForm);
-        const link = String(formData.get("link")).trim();
+        const links = readProjectLinks();
         const image = String(formData.get("image")).trim();
         const imageData = imageDataInput.value;
-        if (link) {
-          if (!isAllowedLink(link)) {
-            setStatus("Project links must use http://, https://, or mailto:.", true);
-            return;
-          }
+        if (links === null) {
+          setStatus("Each project link needs a label and a valid http://, https://, or mailto: URL.", true);
+          return;
         }
         if (!isAllowedImage(image)) {
           setStatus("Custom preview images must use http:// or https://.", true);
@@ -653,7 +709,9 @@
           category: String(formData.get("category")).trim(),
           tags: String(formData.get("tags")).split(/[,\n]+/).map((tag) => tag.trim()).filter(Boolean),
           description: String(formData.get("description")).trim(),
-          link,
+          links,
+          link: links.length ? links[0].url : "",
+          inProgress: projectForm.elements.inProgress.checked,
           visualType: String(formData.get("visualType")),
           image,
           imageData,
@@ -730,6 +788,10 @@
         clearProjectForm();
         projectForm.elements.title.focus();
       });
+      addProjectLinkButton.addEventListener("click", () => {
+        createProjectLinkRow();
+        projectLinksInput.lastElementChild.querySelector('[name="projectLinkLabel"]').focus();
+      });
       document.getElementById("new-achievement").addEventListener("click", () => {
         clearAchievementForm();
         achievementForm.elements.title.focus();
@@ -771,7 +833,7 @@
         if (!window.confirm("Restore the original about text, links, projects, focus cards, and achievements for this browser?")) return;
         try {
           window.PortfolioContent.reset();
-          content = JSON.parse(JSON.stringify(window.PortfolioContent.defaults));
+          content = window.PortfolioContent.readDefaults();
           syncAboutForm();
           syncFocusIntroForm();
           syncCredentialProofForm();
@@ -794,6 +856,7 @@
           syncAboutForm();
           syncFocusIntroForm();
           syncCredentialProofForm();
+          clearProjectForm();
           renderLists();
           setStatus("Updated from another portfolio tab.", false);
         } catch (error) {
